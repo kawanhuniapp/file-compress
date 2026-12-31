@@ -4,19 +4,43 @@ import { useCallback, useEffect, useState } from "react";
 
 const STORAGE_KEY = "kawanhuni.saved-searches";
 
+export interface SavedSearchQuery {
+  q: string;
+  provinsi: string;
+  tipe: string;
+  tujuan: string;
+  kost_type: string;
+  /** Price preset key — "semua" means all prices. */
+  harga: string;
+}
+
 export interface SavedSearch {
   id: string;
   label: string;
-  query: { q: string; provinsi: string; tipe: string; tujuan: string };
+  query: SavedSearchQuery;
   created_at: string;
 }
+
+const DEFAULT_QUERY: SavedSearchQuery = {
+  q: "",
+  provinsi: "semua",
+  tipe: "semua",
+  tujuan: "semua",
+  kost_type: "semua",
+  harga: "semua",
+};
 
 function read(): SavedSearch[] {
   if (typeof window === "undefined") return [];
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     const parsed = raw ? (JSON.parse(raw) as unknown) : [];
-    return Array.isArray(parsed) ? (parsed as SavedSearch[]) : [];
+    if (!Array.isArray(parsed)) return [];
+    // Tolerate entries saved before kost_type/harga existed (v1 shape).
+    return (parsed as SavedSearch[]).map((s) => ({
+      ...s,
+      query: { ...DEFAULT_QUERY, ...s.query },
+    }));
   } catch {
     return [];
   }
@@ -30,14 +54,28 @@ function write(list: SavedSearch[]) {
   }
 }
 
-export function labelForQuery(q: SavedSearch["query"]): string {
+export function labelForQuery(q: SavedSearchQuery): string {
   const parts: string[] = [];
   if (q.q) parts.push(q.q);
   if (q.provinsi && q.provinsi !== "semua") parts.push(q.provinsi);
   if (q.tipe && q.tipe !== "semua") parts.push(q.tipe);
+  if (q.tipe === "kost" && q.kost_type && q.kost_type !== "semua") parts.push(`kost ${q.kost_type}`);
   if (q.tujuan && q.tujuan !== "semua") parts.push(q.tujuan);
-  return parts.length ? parts.join(" · ") : "Semua properti";
+  if (q.harga && q.harga !== "semua") parts.push(PRICE_LABELS[q.harga]?.toLowerCase() ?? "");
+  return parts.filter(Boolean).join(" · ") || "Semua properti";
 }
+
+export const PRICE_PRESETS = [
+  { value: "semua", label: "Semua Harga", min: 0, max: Infinity },
+  { value: "lt500", label: "< Rp500 rb", min: 0, max: 500_000 },
+  { value: "500to1jt", label: "Rp500 rb – 1 jt", min: 500_000, max: 1_000_000 },
+  { value: "1to5jt", label: "Rp1 – 5 jt", min: 1_000_000, max: 5_000_000 },
+  { value: "gt5jt", label: "> Rp5 jt", min: 5_000_000, max: Infinity },
+] as const;
+
+const PRICE_LABELS: Record<string, string> = Object.fromEntries(
+  PRICE_PRESETS.map((p) => [p.value, p.label])
+);
 
 /**
  * Pencarian tersimpan (seeker) — device-local (localStorage).
@@ -52,7 +90,7 @@ export function useSavedSearches() {
     setList(read());
   }, []);
 
-  const add = useCallback((query: SavedSearch["query"]) => {
+  const add = useCallback((query: SavedSearchQuery) => {
     const search: SavedSearch = {
       id: `ss-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       label: labelForQuery(query),

@@ -144,7 +144,7 @@ export default function AkunPage() {
                 {savedSearches.map((s) => (
                   <li key={s.id} className="flex flex-wrap items-center justify-between gap-gutter-sm rounded-md border border-light-outline-variant px-gutter-md py-2">
                     <Link
-                      href={`/cari-properti?q=${encodeURIComponent(s.query.q)}&provinsi=${encodeURIComponent(s.query.provinsi)}&tipe=${encodeURIComponent(s.query.tipe)}${s.query.tujuan && s.query.tujuan !== "semua" ? `&tujuan=${encodeURIComponent(s.query.tujuan)}` : ""}`}
+                      href={`/cari-properti?q=${encodeURIComponent(s.query.q)}&provinsi=${encodeURIComponent(s.query.provinsi)}&tipe=${encodeURIComponent(s.query.tipe)}${s.query.tujuan && s.query.tujuan !== "semua" ? `&tujuan=${encodeURIComponent(s.query.tujuan)}` : ""}${s.query.kost_type && s.query.kost_type !== "semua" ? `&kost_type=${encodeURIComponent(s.query.kost_type)}` : ""}${s.query.harga && s.query.harga !== "semua" ? `&harga=${encodeURIComponent(s.query.harga)}` : ""}`}
                       className="font-body text-body-md text-light-primary hover:text-accent"
                     >
                       {s.label}

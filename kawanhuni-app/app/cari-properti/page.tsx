@@ -18,6 +18,8 @@ export default async function SearchPage({
     provinsi: typeof params.provinsi === "string" ? params.provinsi : "semua",
     tipe: typeof params.tipe === "string" ? params.tipe : "semua",
     tujuan: typeof params.tujuan === "string" ? params.tujuan : "semua",
+    kost_type: typeof params.kost_type === "string" ? params.kost_type : "semua",
+    harga: typeof params.harga === "string" ? params.harga : "semua",
   };
   const listings = await getListings();
   return (
