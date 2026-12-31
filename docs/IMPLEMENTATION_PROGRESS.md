@@ -1,9 +1,11 @@
 # IMPLEMENTATION_PROGRESS.md — KawanHuni
 
-> Phase 0 status record. Update after every completed development batch.
+> Phase status record. Update after every completed development batch.
 > Screen counts reference SCREEN_INVENTORY.md (578 screens / 20 module groups).
 
-**Last updated:** 2026-12-31 · **Current phase:** Phase 0 complete (audit) → Phase 1 not started
+**Last updated:** 2027-01-01 · **Current phase:** Phase 1 complete + Phase 2/4/5 first slices live · app deployed
+
+**Live preview:** https://kawanhuni-g59q.zai-ai.site (ZCode Sites, no secrets — bundled seed dataset; live DB data baked at build)
 
 ---
 
@@ -11,39 +13,68 @@
 
 | Phase | Scope | Status | Notes |
 |---|---|---|---|
-| 0 — Repository Audit | Docs read, 578 screens inventoried, risks identified | ✅ Complete | See PROJECT_AUDIT.md; secrets rotation flagged CRITICAL |
-| 1 — Foundation | Next.js + tokens + component library + route shells + link map | ⬜ Not started | Planned first batch: tokens, fonts, Button/Card/Input/Badge, public/partner/admin shells |
-| 2 — Database & Backend | Drizzle migrations (Supabase + Neon), media pipeline, listings API | ⬜ Not started | Requires: rotated credentials (or staging branch DBs) |
-| 3 — Auth & RBAC | OTP login, sessions, multi-role profiles, PINs, guards | ⬜ Not started | Requires: role enum sign-off (audit §12.2) |
-| 4 — Core App | Public + seeker + partner dashboards + listing mgmt (~120 screens) | ⬜ Not started | MVP scope pending confirmation (audit §12.3) |
-| 5 — Transactions | Bookings, invoices, payment verification, chats, notifications | ⬜ Not started | Requires: payment gateway choice |
-| 6 — Ecosystem Batches | Resident → kost ops → KPR tools → agency/agent → hotel PMS → B2B → admin → long tail | ⬜ Not started | ~458 remaining screens; behind feature flags |
-| 7 — Mobile & PWA | Responsive pass on shipped routes, manifest, SW, offline queue | ⬜ Not started | |
-| 8 — QA | Vitest/RTL/Playwright, visual regression vs screenshots | ⬜ Not started | 54 screens lack screenshot references |
-| 9 — Deployment | Vercel prod, envs, health checks, monitoring | ⬜ Not started | Blocked by secret rotation |
+| 0 — Repository Audit | 578 screens inventoried, risks identified | ✅ Complete | PROJECT_AUDIT.md; Neon + Supabase credential rotation still pending |
+| 1 — Foundation | Next.js + tokens + components + route shells | ✅ Complete | `kawanhuni-app/` — tokens 1:1, fonts, primitives, PWA manifest, typecheck clean |
+| 2 — Database & Backend | Neon live + seed + API v1 | 🟡 First slice | Live Neon seeded (8 listings); API v1 properties/detail/health live; media presign + auth integration pending |
+| 3 — Auth & RBAC | Supabase auth, OTP, sessions, PINs | ⬜ Not started | `/api/v1/auth/login` ships as honest 501 stub with setup instructions |
+| 4 — Core App | Public + seeker + partner dashboards | 🟡 First slice | Landing, search, detail (SSG ×8), login UI, partner dashboard shell live |
+| 5 — Transactions | Bookings, invoices, payments, chats | ⬜ Not started | CTA flows point to WhatsApp (documented interim behavior) |
+| 6 — Ecosystem Batches | ~458 remaining screens | ⬜ Not started | Batched by module group; behind feature flags |
+| 7 — Mobile & PWA | Responsive + manifest + SW | 🟡 Partial | Responsive layouts + manifest live; service worker + offline queue pending |
+| 8 — QA | Vitest/RTL/Playwright | ⬜ Not started | Manual verification done this batch (see below) |
+| 9 — Deployment | Preview live; Vercel runbook ready | 🟡 Preview | DEPLOYMENT_GUIDE.md |
 
 ---
 
 ## Completed Modules
 
 ### Phase 0 — Repository Audit (2026-12-31)
-- ✅ Cloned and extracted the design archive (588 entries → 578 screens + 6 docs + 4 asset dirs)
-- ✅ Read all 6 specification documents (design system, database/API architecture, developer handoff, tri-storage guide, 2 SQL migrations)
-- ✅ Full screen inventory: 578 screens classified (20 module groups, roles, platform via measured screenshot width, proposed routes) → SCREEN_INVENTORY.md
-- ✅ Link-graph analysis: 2,369 internal links, 100% broken by archive restructure; 384/398 targets re-mappable → canonical link map planned for Phase 1
-- ✅ Duplicate detection: 0 exact-duplicate HTML files (all variants are genuine desktop/mobile or alternate versions)
-- ✅ Role taxonomy reconciliation proposal (14 canonical roles + synonym mapping) → PROJECT_ARCHITECTURE.md §4
-- ✅ Schema inconsistency register (kost_type, subscriptions, geography, booking statuses, role enums) with [DECISION] resolutions
-- ✅ Security finding: live Neon password + Supabase keys committed in 4 markdown docs — rotation required before Phase 2/9
-- ✅ PROJECT_AUDIT.md, PROJECT_ARCHITECTURE.md, SCREEN_INVENTORY.md, IMPLEMENTATION_PROGRESS.md (this file)
+- ✅ 578 screens classified → SCREEN_INVENTORY.md; architecture + risks documented
+- ✅ Critical finding: burned Neon/Supabase credentials in docs (rotation pending)
+
+### Phase 1 — Foundation (2026-12-31)
+- ✅ `kawanhuni-app/` scaffolded: Next.js 15 App Router + TS strict + Tailwind
+- ✅ `tailwind.config.ts` tokens 1:1 from design system (colors/radius/spacing/fonts incl. -mobile variants/motion)
+- ✅ Poppins + Inter via `next/font`; component primitives (Chip, ButtonPrimary, SectionHeading, PropertyCard, header, footer)
+- ✅ PWA manifest (`app/manifest.ts`), 404 page, logo extracted from design archive (`scripts/extract-logo.sh`)
+
+### Phase 2 slice — Database & API (2026-12-31)
+- ✅ Live Neon verified (baseline schema already applied: 7 tables from `migrasi_sql_awal_neon_foto_upload.md`)
+- ✅ `drizzle/neon/0001_init_baseline.sql` (verbatim baseline, committed) + `0002_seed_demo_listings.sql` (idempotent seed: 8 listings/6 provinces, 11 unit types, 39 room dims, 22 media, 3 survey slots — all canonical Stitch data)
+- ✅ Additive `property_room_dimensions` table (architecture doc §D dimension model)
+- ✅ Data layer `lib/data/listings.ts`: Neon primary + graceful fallback to bundled canonical seed; `/api/health` reports active source
+- ✅ REST API v1: `GET /api/v1/properties` (filters: q/provinsi/kota/tipe/tujuan/kost_type/harga), `GET /api/v1/properties/[slug]`, `GET /api/health`
+- ✅ `POST /api/v1/auth/login` stub — 501 + setup instructions (no fake auth)
+
+### Phase 4 slice — Core screens (2026-12-31)
+- ✅ Landing `/` — hero search, trust pillars, Properti Pilihan (DB), 6 provinsi, kategori, ekosistem, paket mitra, FAQ, footer
+- ✅ Search `/cari-properti` — filters (provinsi/kategori/tujuan/kata kunci), empty state + reset
+- ✅ Detail `/detail-properti/[slug]` — SSG ×8: galeri, unit tabs interaktif, tabel ukuran ruangan, fasilitas, kartu mitra, slot survei, CTA WhatsApp + booking fee
+- ✅ Login `/masuk` UI + partner dashboard `/mitra/dashboard` (demo-labeled)
+
+### Deployment (2026-12-31)
+- ✅ Stage: standalone build, 17.6 MB package, no secrets (verified)
+- ✅ Live: https://kawanhuni-g59q.zai-ai.site — cloud health check passed; external verification: all routes 200, API OK, content grep-verified
+
+### Verification performed this batch
+- `next build` clean (typecheck + SSG); local `next start` all routes 200
+- Rendered-content greps: unit names, room dimensions, partner names, prices present
+- Live site: landing/detail/cari/masuk 200; `/api/health` OK; `/api/v1/properties?tipe=kost` returns 3 kosts
+- Stage scanned for credential strings before upload (0 matches)
 
 ## In Progress
 
-- None (awaiting Phase 1 kickoff / open questions below)
+- Nothing active — next batch awaits decisions below
 
 ## Pending
 
-All Phase 1–9 work — see phase table above and PROJECT_ARCHITECTURE.md §11 for the sequence rationale.
+- Phase 2 rest: R2 media presign/confirm endpoints, Supabase migrations (Drizzle), rate limiting, audit-log middleware
+- Phase 3: Supabase auth (login/OTP/session/multi-role/PIN), RBAC matrix + tests
+- Phase 4 rest: seeker account (favorit, pencarian tersimpan, notifikasi), listing CRUD mitra, quota
+- Phase 5: bookings, invoices, payment verification, chats, agreements
+- Phase 6–8: ecosystem batches behind feature flags; service worker; automated tests
+- `config/stitch-links.ts` canonical link map (2,369 broken design hrefs)
+- Package-lock.json is intentionally not committed (content-API size limits); `npm install` reproduces it — see ENVIRONMENT_SETUP.md
 
 ---
 
@@ -51,26 +82,23 @@ All Phase 1–9 work — see phase table above and PROJECT_ARCHITECTURE.md §11 
 
 | # | Severity | Issue | Owner | Mitigation |
 |---|---|---|---|---|
-| 1 | 🔴 Critical | Live Neon connection string (password) + Supabase project URL/anon key committed in docs (`arsitektur_database_api_kawanhuni.md`, `panduan_integrasi_handoff_developer.md`, `panduan_backend_api_tri_storage_pemula.md`, `migrasi_sql_awal_neon_foto_upload.md`) | Product owner | Rotate both immediately; scrub history or treat repo as compromised for those credentials; use only rotated env values |
-| 2 | 🟠 High | All 2,369 inter-screen links in the design exports are broken by the archive restructure (`../kebab-dir/Pascal.html` vs `snake_dir/code.html`) | Engineering | Build `config/stitch-links.ts` canonical map in Phase 1 |
-| 3 | 🟠 High | Role enum divergence: migration DDL (7 roles) vs architecture doc (14) vs handoff tables (~40 names) | Product owner + engineering | Adopt 14-role canonical list + synonyms (PROJECT_ARCHITECTURE.md §4); sign-off needed before Phase 3 |
-| 4 | 🟠 High | `kost_type` DDL (3 values) contradicts handoff/designs (5 values incl. keluarga, umum) | Engineering | Adopt 5-value enum (DECISION logged) |
-| 5 | 🟠 Medium | Subscription plan codes vs price points inconsistent between DDL and docs/landing design | Product owner | Reconcile in `subscription_packages` seed (DECISION logged) |
-| 6 | 🟠 Medium | `properties.city TEXT` (DDL) vs `city_id FK` (architecture doc) | Engineering | FK model adopted (DECISION logged) |
-| 7 | 🟡 Medium | 54 screens have no screenshot reference (newest batches) | QA | `code.html` as sole acceptance reference; flag in QA_REPORT.md |
-| 8 | 🟡 Low | 28 mobile screens live in dirs without `_mobile` suffix (`*_kawanhuni` batch) | Engineering | Inventory classifies by measured width; don't trust suffixes |
-| 9 | 🟡 Low | Handoff references non-existent files (`components/*.html`, `DESIGN.md`, `tailwind.config.js`, `docs/migrasi_sql_*.md`) | Engineering | Tokens extracted from inline HTML config (verified identical across files) |
+| 1 | 🔴 Critical | Burned Neon password + Supabase keys still in legacy docs; rotation pending | Product owner | Rotate in Neon/Supabase dashboards; update env values; docs kept for audit trail |
+| 2 | 🟠 High | 2,369 inter-screen links broken by archive restructure | Engineering | `config/stitch-links.ts` planned (Phase 4 rest) |
+| 3 | 🟠 High | Role enum divergence (7/14/~40) unresolved | Product owner | Sign-off needed before Phase 3 (PROJECT_ARCHITECTURE.md §4) |
+| 4 | 🟠 Medium | Preview deployment serves bundled seed (no env injection on ZCode Sites) | — | By design; Vercel runbook in DEPLOYMENT_GUIDE.md serves live DB |
+| 5 | 🟡 Medium | Login/auth not functional until Phase 3 | Engineering | Endpoint is an honest 501 stub with instructions |
+| 6 | 🟡 Medium | Partner dashboard is demo-labeled, not session-scoped | Engineering | Phase 3 auth |
+| 7 | 🟡 Low | Binary assets (logo.jpg) not in git; extracted via script from archive | Engineering | `scripts/extract-logo.sh` documented in README/ENVIRONMENT_SETUP |
+| 8 | 🟡 Low | package-lock.json not committed | Engineering | Reproducible via npm install; lockfile too large for content API |
 
 ---
 
 ## Dependencies / Blockers
 
-- **Secret rotation** (Neon + Supabase) — blocks Phase 2 staging connection and Phase 9 deploy; does NOT block Phases 1–4 scaffolding with placeholder env + local Postgres
-- **Role enum sign-off** — blocks Phase 3 RBAC implementation
-- **MVP scope confirmation** (proposed ~120-screen core) — blocks Phase 4 batch ordering
-- **Payment gateway vendor** — blocks Phase 5 payment endpoints (structure can be built behind interface)
-- **WhatsApp OTP gateway vendor** — blocks real OTP delivery (dev mode uses console OTP)
-- **Production domain** — blocks SEO metadata module and PWA origins
+- **Secret rotation** — blocks real-traffic deployment + Supabase auth (Phase 3)
+- **Role enum sign-off** — blocks Phase 3 RBAC
+- **Payment gateway vendor** — blocks Phase 5 endpoints
+- **WhatsApp OTP gateway vendor** — blocks real OTP delivery
 
 ---
 
@@ -78,21 +106,17 @@ All Phase 1–9 work — see phase table above and PROJECT_ARCHITECTURE.md §11 
 
 | Area | Status |
 |---|---|
-| Design token extraction | Not started (Phase 1) — parity unit test planned |
-| Unit / component / E2E | Not started (Phase 8) |
-| Visual regression vs `screen.png` | Not started (Phase 8) |
-| RBAC matrix tests | Not started (Phase 8, release blocker) |
+| Build + typecheck | ✅ Clean |
+| Manual route verification (local + live) | ✅ All 200, content verified |
+| Visual regression vs screenshots | ⬜ Phase 8 |
+| Unit / E2E | ⬜ Phase 8 |
 
 ---
 
-## Next Development Priorities (Phase 1 backlog)
+## Next Development Priorities
 
-1. `create-next-app` + TS strict + ESLint/Prettier + path aliases; branch `feat/phase-1-foundation`
-2. `tailwind.config.ts` with tokens extracted 1:1 from design system YAML (+ parity unit test)
-3. Poppins/Inter via `next/font`; Material Symbols webfont; Lucide mapping table
-4. shadcn/ui init; re-skin Button/Card/Input/Badge/Typography to Stitch markup (`data-component-*` parity)
-5. Route shells: `(public)` header, `(partner)` sidebar, `(admin)` top-tabs, mobile bottom-nav
-6. `config/stitch-links.ts` canonical link map (from SCREEN_INVENTORY.md data)
-7. Env schema (Zod) + `.env.example` with placeholders only
-8. PWA manifest skeleton + Lighthouse CI baseline
-9. Docs: `DESIGN_IMPLEMENTATION.md`, `ENVIRONMENT_SETUP.md` drafts
+1. Rotate credentials → switch `.env.local` + Vercel env to rotated values
+2. Phase 3 auth: Supabase email/OTP login + `user_profiles` sync + session guards
+3. Phase 4 rest: seeker favorit/pencarian tersimpan; mitra listing CRUD (quota-aware) + upload foto via R2 presign
+4. `config/stitch-links.ts` link map
+5. Automated test baseline (Vitest + Playwright smoke on live routes)
