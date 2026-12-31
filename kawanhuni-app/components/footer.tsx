@@ -5,7 +5,7 @@ import Link from "next/link";
 export function Footer() {
   return (
     <footer className="bg-light-primary text-light-on-primary">
-      <div className="mx-auto grid max-w-7xl gap-gutter-xl px-page-margin py-section md:grid-cols-4">
+      <div className="mx-auto grid max-w-7xl gap-gutter-xl px-page-margin py-section md:grid-cols-2 lg:grid-cols-5">
         <div className="flex flex-col gap-gutter-md">
           <div className="flex items-center gap-gutter-sm">
             <Image src="/logo.jpg" alt="Logo KawanHuni" width={36} height={36} className="h-9 w-auto rounded" />
@@ -30,11 +30,20 @@ export function Footer() {
           <span className="font-body text-body-md text-light-on-primary/80">Escrow / Rekening Bersama</span>
         </div>
         <div className="flex flex-col gap-gutter-sm">
+          <h3 className="font-title text-title-md">Perusahaan</h3>
+          <Link href="/tentang-kami" className="font-body text-body-md text-light-on-primary/80 hover:text-accent">Tentang Kami &amp; Kontak</Link>
+          <Link href="/pusat-bantuan" className="font-body text-body-md text-light-on-primary/80 hover:text-accent">Pusat Bantuan &amp; FAQ</Link>
+          <Link href="/kebijakan-privasi" className="font-body text-body-md text-light-on-primary/80 hover:text-accent">Kebijakan Privasi (UU PDP)</Link>
+          <Link href="/akun" className="font-body text-body-md text-light-on-primary/80 hover:text-accent">Akun Saya</Link>
+        </div>
+        <div className="flex flex-col gap-gutter-sm">
           <h3 className="font-title text-title-md">Kontak Resmi</h3>
           <a href="https://wa.me/6285150531024" className="font-body text-body-md text-light-on-primary/80 hover:text-accent">
             WhatsApp: 0851-5053-1024
           </a>
-          <span className="font-body text-body-md text-light-on-primary/80">Melayani 6 provinsi Sulawesi</span>
+          <a href="mailto:kawanhuni@gmail.com" className="font-body text-body-md text-light-on-primary/80 hover:text-accent">
+            kawanhuni@gmail.com
+          </a>
           <span className="font-body text-body-sm text-light-on-primary/60">
             Sulut · Gorontalo · Sulteng · Sulbar · Sulsel · Sultra
           </span>

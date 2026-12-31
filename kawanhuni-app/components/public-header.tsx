@@ -1,13 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
+import { HeaderAccount } from "@/components/header-account";
 
 /** Public navigation header — port of the Stitch landing header. */
 export function PublicHeader({ active }: { active?: string }) {
   const nav = [
     { label: "Beranda", href: "/", key: "beranda" },
     { label: "Cari Properti", href: "/cari-properti", key: "cari" },
-    { label: "Tentang Kami", href: "/#tentang", key: "tentang" },
-    { label: "Bantuan", href: "/#faq", key: "bantuan" },
+    { label: "Tentang Kami", href: "/tentang-kami", key: "tentang" },
+    { label: "Bantuan", href: "/pusat-bantuan", key: "bantuan" },
   ];
   return (
     <header className="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface">
@@ -31,12 +32,7 @@ export function PublicHeader({ active }: { active?: string }) {
           ))}
         </nav>
         <div className="flex shrink-0 items-center gap-gutter-sm">
-          <Link
-            href="/masuk"
-            className="rounded border border-light-primary px-gutter-md py-2 font-label text-label-md text-light-primary hover:bg-light-surface-container-low"
-          >
-            Masuk
-          </Link>
+          <HeaderAccount />
           <a
             href="https://wa.me/6285150531024"
             className="hidden rounded bg-light-primary px-gutter-md py-2 font-label text-label-md text-light-on-primary hover:bg-light-secondary sm:inline-flex"
