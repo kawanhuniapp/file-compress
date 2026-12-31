@@ -13,7 +13,7 @@
 
 | Phase | Scope | Status | Notes |
 |---|---|---|---|
-| 0 — Repository Audit | 578 screens inventoried, risks identified | ✅ Complete | PROJECT_AUDIT.md; Neon password rotation still pending (SECURITY_ROTATION.md) |
+| 0 — Repository Audit | 578 screens inventoried, risks identified | ✅ Complete | PROJECT_AUDIT.md; **Neon password rotated by owner 2027-01-01** (new credential not yet supplied for live-DB builds — running on bundled-seed until then) |
 | 1 — Foundation | Next.js + tokens + components + route shells | ✅ Complete | `kawanhuni-app/` — tokens 1:1, fonts, primitives, PWA manifest, typecheck clean |
 | 2 — Database & Backend | Neon live + seed + API v1 | 🟡 First slice | Live Neon seeded (8 listings); API v1 properties/detail/favorites/health live; R2 presign ships as validating 501 stub |
 | 3 — Auth & RBAC | Supabase auth, OTP, sessions, PINs | 🟡 First slice | **Email signup + login REAL** (browser SDK, publishable key); profile endpoint live; OTP WhatsApp honestly 501; RBAC/multi-role pending |
@@ -93,6 +93,14 @@ Audit menyeluruh (crawl semua tautan internal 23/23 OK, uji runtime browser sung
 - Browser test: React #418 HILANG di /akun & /akun/favorit; login error-mapping (akun belum konfirmasi & sandi salah) vs Supabase live; toggle favorit → localStorage → /akun/favorit; simpan pencarian + terapkan; tab WhatsApp jujur (disabled + note); kalkulator anuitas (Rp 4.546.388/bln untuk 400jt/15th/11% — cocok hitung manual) + tab pajak; cek-status 422/404 jujur; bottom nav mobile 390px tanpa overflow horizontal
 - Migrasi 0004 applied on live Neon (kolom invoice_code + 2 indeks unik parsial)
 
+### Audit ketiga + perbaikan (2027-01-01, pasca-rotasi Neon)
+Audit menyeluruh setelah pemilik merotasi password Neon (kredensial lama terverifikasi mati — app jatuh ke bundled-seed sesuai desain). Ditemukan & diperbaiki:
+- 🐛 **Overflow horizontal di halaman detail (mobile 390px)** — grid item `min-width: auto` membuat tabel ukuran ruangan (min-w-[420px] + padding) mendesakan kolom hingga ~470px > viewport. Fix: `min-w-0` pada kolom utama — tabel kini scroll di dalam wrapper-nya; seluruh 8 halaman detail terverifikasi tanpa overflow, layout desktop 8/4 tetap benar.
+- 🐛 **API 500 saat Neon tak terhubung** — favorites & bookings/status menjawab INTERNAL_ERROR saat kredensial basi/jaringan mati; kini didegradasi jujur ke **503 DB_UNREACHABLE** dengan pesan ramah (konsisten dengan kontrak "storage unavailable"; favorit tetap device-local).
+- ✨ Detail pages kini memiliki meta description (155 karakter pertama deskripsi properti) — sebelumnya hanya title.
+- Terverifikasi BUKAN bug (artefak metode uji): reaktivitas kalkulator (event sintetik tidak memicu onChange React; input Playwright asli bekerja — bunga 5% → Rp 3.163.175 ✓) dan thumbnail galeri (salah selector).
+- Sweep 16 rute (termasuk 404): nol page/console error; edge-case kalkulator (bunga 0% → Rp 2.222.222 persis; DP 100% → Rp 0; input kosong → Rp 0 tanpa NaN); filter kost putri → 1 properti; label pencarian tersimpan v2 "kost · kost putri"; SW aktif + manifest tervalidasi.
+
 ### Deployment (2026-12-31 → updated 2027-01-01)
 - ✅ Stage: standalone build, no secrets (verified — public auth values only)
 - ✅ Live: https://kawanhuni-g59q.zai-ai.site — cloud health check passed; external verification: all routes 200, API OK, content grep-verified
@@ -111,6 +119,7 @@ Audit menyeluruh (crawl semua tautan internal 23/23 OK, uji runtime browser sung
 
 ## Pending
 
+- **New Neon connection string from the owner** — needed to resume live-DB builds (currently bundled-seed, identical canonical data)
 - Phase 2 rest: R2 media presign/confirm real implementation, Supabase migrations (Drizzle), rate limiting, audit-log middleware
 - Phase 3 rest: OTP WhatsApp (gateway), `user_profiles` sync (service key), sessions/PIN, RBAC matrix + tests, multi-role switch-profile
 - Phase 4 rest: notifikasi seeker, listing CRUD mitra + quota, koleksi tematik
@@ -125,7 +134,7 @@ Audit menyeluruh (crawl semua tautan internal 23/23 OK, uji runtime browser sung
 
 | # | Severity | Issue | Owner | Mitigation |
 |---|---|---|---|---|
-| 1 | 🔴 Critical | Burned Neon password still in legacy docs; rotation pending | Product owner | Rotate in Neon dashboard (docs/SECURITY_ROTATION.md runbook); Supabase URL/anon key are public-by-design, no rotation needed |
+| 1 | 🟢 Resolved | ~~Burned Neon password in legacy docs~~ **Rotated by owner 2027-01-01** — old credential verified dead | — | docs/SECURITY_ROTATION.md runbook executed; new string never goes in the repo (env only) |
 | 2 | 🟠 High | 2,369 inter-screen links broken by archive restructure | Engineering | `config/stitch-links.ts` planned (Phase 4 rest) |
 | 3 | 🟠 High | Role enum divergence (7/14/~40) unresolved | Product owner | Sign-off needed before partner RBAC (PROJECT_ARCHITECTURE.md §4) |
 | 4 | 🟠 Medium | Preview deployment serves bundled seed + no server-side favorites (no env injection on ZCode Sites) | — | By design; favorites degrade honestly to device-local; Vercel runbook in DEPLOYMENT_GUIDE.md serves live DB |
@@ -139,7 +148,7 @@ Audit menyeluruh (crawl semua tautan internal 23/23 OK, uji runtime browser sung
 
 ## Dependencies / Blockers
 
-- **Neon password rotation** — the single remaining credential action (runbook: docs/SECURITY_ROTATION.md)
+- **New Neon connection string** — owner sends it privately when live-DB builds should resume
 - **Role enum sign-off** — blocks partner RBAC
 - **Payment gateway vendor** — blocks Phase 5 endpoints
 - **WhatsApp OTP gateway vendor** — blocks real OTP delivery
@@ -162,7 +171,7 @@ Audit menyeluruh (crawl semua tautan internal 23/23 OK, uji runtime browser sung
 
 ## Next Development Priorities
 
-1. Rotate the Neon password (owner action — runbook ready)
+1. Owner supplies the new Neon connection string (privately) → resume live-DB builds
 2. Phase 3 rest: OTP WhatsApp (gateway), `user_profiles` sync (service key), RBAC + switch-profile
 3. Phase 4 rest: notifikasi, mitra listing CRUD (quota-aware) + upload foto via R2 presign
 4. `config/stitch-links.ts` link map
