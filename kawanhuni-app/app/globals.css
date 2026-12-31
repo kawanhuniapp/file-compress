@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* KawanHuni base — from design system Do's: subtle, no decorative noise. */
+html { scroll-behavior: smooth; }
+body { @apply bg-light-surface text-light-on-surface font-body antialiased; }
+
+/* Inputs per handoff §1.3: mandated focus ring */
+input, select, textarea {
+  @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary;
+}
+
+/* Respect reduced motion (design system §Motion) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
