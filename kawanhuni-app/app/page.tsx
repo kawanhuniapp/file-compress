@@ -66,7 +66,7 @@ export default async function LandingPage() {
                       type="search"
                       aria-label="Cari lokasi, nama area, atau jenis properti"
                       placeholder="Ketik nama kota, area, atau jenis properti..."
-                      className="w-full rounded-md border-0 bg-transparent py-2.5 pl-10 pr-3 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant"
+                      className="w-full rounded-md border-0 bg-transparent py-2.5 pl-10 pr-3 font-body text-body-md text-light-surface placeholder:text-light-on-surface-variant"
                     />
                   </div>
                   <ButtonPrimary type="submit" className="shrink-0">Cari</ButtonPrimary>
@@ -199,10 +199,10 @@ export default async function LandingPage() {
             </p>
             <div className="grid w-full gap-gutter-md md:grid-cols-4">
               {[
-                { name: "Gratis", price: "Rp 0", desc: "3 listing aktif", featured: false },
-                { name: "Reguler", price: "Rp 10.000", desc: "10 listing + slot promo", featured: false },
-                { name: "Plus", price: "Rp 25.000", desc: "30 listing + sorotan", featured: true },
-                { name: "Goldplus", price: "Rp 30.000", desc: "Tanpa batas + prioritas", featured: false },
+                { name: "Gratis", price: "Rp 0", desc: "1 properti aktif • 5 foto", featured: false },
+                { name: "Reguler", price: "Rp 10.000", desc: "3 properti aktif • 10 foto", featured: false },
+                { name: "Plus", price: "Rp 25.000", desc: "10 properti aktif • 15 foto", featured: true },
+                { name: "Goldplus", price: "Rp 30.000", desc: "25 properti aktif • 20 foto", featured: false },
               ].map((pkg) => (
                 <div
                   key={pkg.name}
