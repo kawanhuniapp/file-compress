@@ -9,7 +9,7 @@
  *
  * Bump CACHE_VERSION to invalidate every cache on deploy.
  */
-const CACHE_VERSION = "kawanhuni-v3";
+const CACHE_VERSION = "kawanhuni-v4";
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 const SHELL_URLS = ["/", "/offline", "/logo.jpg", "/manifest.webmanifest"];
