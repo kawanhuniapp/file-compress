@@ -136,7 +136,7 @@ function applyFilters(list: PropertySummary[], f: ListingFilters): PropertySumma
   return list.filter((p) => {
     if (f.ids && f.ids.length > 0 && !f.ids.includes(p.id)) return false;
     if (f.province && f.province !== "semua" && p.province !== f.province) return false;
-    if (f.city && f.city.toLowerCase() !== f.city.toLowerCase()) return false;
+    if (f.city && p.city.toLowerCase() !== f.city.toLowerCase()) return false;
     if (f.type && f.type !== "semua" && p.property_type !== f.type) return false;
     if (f.purpose && f.purpose !== "semua" && p.listing_purpose !== f.purpose) return false;
     if (f.kost_type && f.kost_type !== "semua" && p.kost_type !== f.kost_type) return false;
@@ -271,4 +271,5 @@ export async function getAllSlugs(): Promise<string[]> {
 
 export { getPartner };
 
-// Client-safe re-exports (formatting helpers live in lib/utils).\nexport { formatRupiah, formatRupiahShort, pricePeriodLabel } from "@/lib/utils";
+// Client-safe re-exports (formatting helpers live in lib/utils).
+export { formatRupiah, formatRupiahShort, pricePeriodLabel } from "@/lib/utils";
