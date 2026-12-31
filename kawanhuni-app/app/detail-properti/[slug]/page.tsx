@@ -21,7 +21,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = await getListingBySlug(slug);
-  return { title: p ? p.title : "Detail Properti" };
+  return {
+    title: p ? p.title : "Detail Properti",
+    description: p ? p.description.slice(0, 155) : undefined,
+  };
 }
 
 export default async function DetailPropertiPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -47,8 +50,10 @@ export default async function DetailPropertiPage({ params }: { params: Promise<{
           </nav>
 
           <div className="mt-gutter-md grid gap-gutter-xl lg:grid-cols-12">
-            {/* Main column */}
-            <div className="flex flex-col gap-gutter-xl lg:col-span-8">
+            {/* Main column — min-w-0 so the 420px room-dimensions table scrolls
+                inside its overflow-x-auto wrapper instead of stretching the
+                grid track past the 390px mobile viewport. */}
+            <div className="flex min-w-0 flex-col gap-gutter-xl lg:col-span-8">
               <Gallery media={p.media} title={p.title} />
 
               <div className="flex flex-col gap-gutter-md">
