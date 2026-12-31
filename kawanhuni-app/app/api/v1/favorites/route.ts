@@ -38,10 +38,17 @@ export async function GET(req: NextRequest) {
       data: (rows as Record<string, unknown>[]).map((r) => ({ property_id: String(r.property_id) })),
     });
   } catch (err) {
+    // Neon configured but unreachable degrades to 503 — the honest
+    // "storage unavailable" contract (client favorites stay device-local).
     console.error("[api/v1/favorites] GET failed:", err);
     return NextResponse.json(
-      { error: { code: "INTERNAL_ERROR", message: "Gagal memuat favorit." } },
-      { status: 500 }
+      {
+        error: {
+          code: "DB_UNREACHABLE",
+          message: "Penyimpanan favorit tidak dapat dihubungi saat ini. Favorit tetap tersimpan di perangkat Anda.",
+        },
+      },
+      { status: 503 }
     );
   }
 }
@@ -113,8 +120,13 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     console.error("[api/v1/favorites] POST failed:", err);
     return NextResponse.json(
-      { error: { code: "INTERNAL_ERROR", message: "Gagal menyimpan favorit." } },
-      { status: 500 }
+      {
+        error: {
+          code: "DB_UNREACHABLE",
+          message: "Penyimpanan favorit tidak dapat dihubungi saat ini. Favorit tetap tersimpan di perangkat Anda.",
+        },
+      },
+      { status: 503 }
     );
   }
 }

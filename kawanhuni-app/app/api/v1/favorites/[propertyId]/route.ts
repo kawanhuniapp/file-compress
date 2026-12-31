@@ -40,8 +40,13 @@ export async function DELETE(req: NextRequest, ctx: { params: Promise<{ property
   } catch (err) {
     console.error("[api/v1/favorites] DELETE failed:", err);
     return NextResponse.json(
-      { error: { code: "INTERNAL_ERROR", message: "Gagal menghapus favorit." } },
-      { status: 500 }
+      {
+        error: {
+          code: "DB_UNREACHABLE",
+          message: "Penyimpanan favorit tidak dapat dihubungi saat ini. Favorit tetap tersimpan di perangkat Anda.",
+        },
+      },
+      { status: 503 }
     );
   }
 }

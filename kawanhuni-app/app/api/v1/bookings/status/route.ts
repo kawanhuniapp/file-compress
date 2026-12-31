@@ -8,7 +8,8 @@ const CODE_RE = /^INV-KH-\d{8}-[A-Z0-9]{2,10}$/i;
  * Public booking status lookup by receipt code (the code itself is the
  * capability token — it is unique and only shown to the booker).
  * Backed by Neon `bookings`; answers honestly when the code is unknown
- * (404) or the database is not configured (503). Never fabricates a booking.
+ * (404) or the database is not configured / unreachable (503). Never
+ * fabricates a booking.
  */
 export async function GET(req: NextRequest) {
   const code = (req.nextUrl.searchParams.get("code") ?? "").trim().toUpperCase();
@@ -72,10 +73,17 @@ export async function GET(req: NextRequest) {
       },
     });
   } catch (err) {
+    // Neon configured but unreachable (stale credential, network) degrades to
+    // 503 rather than 500 — the app's honest "storage unavailable" contract.
     console.error("[api/v1/bookings/status] GET failed:", err);
     return NextResponse.json(
-      { error: { code: "INTERNAL_ERROR", message: "Gagal memeriksa status booking." } },
-      { status: 500 }
+      {
+        error: {
+          code: "DB_UNREACHABLE",
+          message: "Basis data booking tidak dapat dihubungi saat ini. Silakan coba beberapa saat lagi.",
+        },
+      },
+      { status: 503 }
     );
   }
 }
