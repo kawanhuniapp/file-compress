@@ -172,7 +172,14 @@ export default async function LandingPage() {
                   <ul className="flex flex-col gap-gutter-xs">
                     {group.items.map((item) => (
                       <li key={item} className="flex items-center gap-1.5 font-body text-body-md text-light-on-surface-variant">
-                        <ChevronRight aria-hidden className="h-3.5 w-3.5 shrink-0 text-accent" />{item}
+                        <ChevronRight aria-hidden className="h-3.5 w-3.5 shrink-0 text-accent" />
+                        {item === "Kalkulator KPR & Pajak Akad" ? (
+                          <Link href="/kalkulator-kpr" className="underline decoration-accent decoration-2 underline-offset-4 hover:text-accent">
+                            {item}
+                          </Link>
+                        ) : (
+                          item
+                        )}
                       </li>
                     ))}
                   </ul>
@@ -208,9 +215,9 @@ export default async function LandingPage() {
               ))}
             </div>
             <div className="flex flex-wrap justify-center gap-gutter-md">
-              <ButtonPrimary href="/mitra/dashboard">Daftar Menjadi Mitra</ButtonPrimary>
-              <a href="https://wa.me/6285150531024" className="inline-flex items-center justify-center rounded-md border border-light-primary px-gutter-lg py-2.5 font-label text-label-lg text-light-primary hover:bg-light-surface-container-low">
-                Tanya via WhatsApp
+              <ButtonPrimary href="/mitra/dashboard">Lihat Dashboard Mitra (Demo)</ButtonPrimary>
+              <a href="https://wa.me/6285150531024?text=Halo%2C%20saya%20ingin%20mendaftar%20sebagai%20mitra%20KawanHuni." className="inline-flex items-center justify-center rounded-md border border-light-primary px-gutter-lg py-2.5 font-label text-label-lg text-light-primary hover:bg-light-surface-container-low">
+                Daftar Mitra via WhatsApp
               </a>
             </div>
           </div>

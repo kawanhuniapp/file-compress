@@ -25,9 +25,9 @@ export function Footer() {
         <div className="flex flex-col gap-gutter-sm">
           <h3 className="font-title text-title-md">Layanan</h3>
           <span className="font-body text-body-md text-light-on-primary/80">Verifikasi Resmi &amp; Survei Terjadwal</span>
-          <span className="font-body text-body-md text-light-on-primary/80">Booking Fee &amp; Kwitansi Digital</span>
-          <span className="font-body text-body-md text-light-on-primary/80">Kalkulator KPR &amp; Pajak Akad</span>
-          <span className="font-body text-body-md text-light-on-primary/80">Escrow / Rekening Bersama</span>
+          <a href="https://wa.me/6285150531024" className="font-body text-body-md text-light-on-primary/80 hover:text-accent">Booking Fee &amp; Kwitansi Digital</a>
+          <Link href="/kalkulator-kpr" className="font-body text-body-md text-light-on-primary/80 hover:text-accent">Kalkulator KPR &amp; Pajak Akad</Link>
+          <Link href="/cek-status" className="font-body text-body-md text-light-on-primary/80 hover:text-accent">Cek Status Booking</Link>
         </div>
         <div className="flex flex-col gap-gutter-sm">
           <h3 className="font-title text-title-md">Perusahaan</h3>
@@ -50,7 +50,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-light-on-primary/10 py-gutter-md text-center font-body text-body-sm text-light-on-primary/60">
-        © {new Date().getFullYear()} KawanHuni. Seluruh hak cipta dilindungi.
+        © <span suppressHydrationWarning>{new Date().getFullYear()}</span> KawanHuni. Seluruh hak cipta dilindungi.
       </div>
     </footer>
   );
