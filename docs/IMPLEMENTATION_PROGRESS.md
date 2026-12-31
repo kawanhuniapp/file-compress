@@ -101,6 +101,21 @@ Audit menyeluruh setelah pemilik merotasi password Neon (kredensial lama terveri
 - Terverifikasi BUKAN bug (artefak metode uji): reaktivitas kalkulator (event sintetik tidak memicu onChange React; input Playwright asli bekerja — bunga 5% → Rp 3.163.175 ✓) dan thumbnail galeri (salah selector).
 - Sweep 16 rute (termasuk 404): nol page/console error; edge-case kalkulator (bunga 0% → Rp 2.222.222 persis; DP 100% → Rp 0; input kosong → Rp 0 tanpa NaN); filter kost putri → 1 properti; label pencarian tersimpan v2 "kost · kost putri"; SW aktif + manifest tervalidasi.
 
+### Audit keempat + portal mitra lengkap (2027-01-01, batch 4)
+Menu sidebar portal mitra yang tadinya mati (semuanya href ke /mitra/dashboard) kini jadi 6 halaman penuh dengan desain UI/UX 1:1 dari arsip (shell sidebar navy `dashboard_pemilik_properti`, kartu kuota `paket_mitra_kawanhuni`):
+- ✨ **`app/mitra/layout.tsx`** — shell bersama: sidebar navy sticky (logo, nav, chip mitra), header sticky + nav pill horizontal mobile, banner demo jujur (data Ibu Rahmawati, Kota Palu — labeled, bukan fake auth), footer.
+- ✨ **`components/mitra-nav.tsx`** — 6 item nav (Dashboard, Properti Saya, Manajemen Foto, Prospek & Survei, Langganan & Paket, Profil Mitra) dengan usePathname active-state, variant sidebar/mobile, Keluar → /akun.
+- ✨ **`/mitra/properti`** — kartu kuota progress (2/3 Reguler) + daftar properti nyata (unit kosong per tipe, link halaman publik/foto/slot) + kartu "Tambah Properti" jujur (onboarding WhatsApp, CRUD mandiri menyusul).
+- ✨ **`/mitra/foto`** — pemilih properti via `?slug=` (dynamic route), grid foto nyata dari media_assets dengan chip "Sampul Utama" pada is_primary, kuota foto per properti, zona unggah jujur (R2 belum dikonfigurasi).
+- ✨ **`/mitra/prospek`** — kartu slot survei instan NYATA dari instant_survey_slots (3 slot: 31 Des 2026 ×2, 1 Jan 2027) + state kosong jujur untuk chat prospek (belum aktif sampai fase 3).
+- ✨ **`/mitra/langganan`** — 4 paket kanonik (Gratis 1/5, Reguler 3/10, Plus 10/15, Goldplus 25/20) + kartu "Paket Anda" + aturan transparan; **statistik palsu "Prospek 12" dihapus** — semua angka dihitung dari data.
+- ✨ **`/mitra/profil`** — kartu identitas mitra + badge terverifikasi + daftar properti dikelola + keamanan/privasi.
+- 🐛 **Kuota paket di landing salah** — "3/10/30/tanpa batas" → kanonik **1/3/10/25 properti + 5/10/15/20 foto** (konsisten dengan portal & desain paket_mitra_kawanhuni).
+- ✨ **Pintasan portal mitra dari /akun** — kartu "Anda Pemilik Properti?" → /mitra/dashboard (sebelumnya tidak ada jalur dari portal user).
+- Helper `getPartnerProperties(partnerId)` di lib/data/listings.ts (filter partner_id, sort quality_score).
+
+Verifikasi batch 4: build clean (20 rute + 6 mitra); sweep console 23 halaman = nol error; crawl link seluruh situs = semua 200; viewport 390px = nol overflow; interaksi nyata (klik selector foto → ?slug= + kuota berubah, klik sidebar → active state, klik kartu stat → navigasi); data nyata diverifikasi di DOM (2/3, 7 kamar, 3 slot, Rp 2.600.000); API degradation utuh (401/422/503); sitemap/robots tidak mengindeks portal mitra.
+
 ### Deployment (2026-12-31 → updated 2027-01-01)
 - ✅ Stage: standalone build, no secrets (verified — public auth values only)
 - ✅ Live: https://kawanhuni-g59q.zai-ai.site — cloud health check passed; external verification: all routes 200, API OK, content grep-verified
@@ -139,7 +154,7 @@ Audit menyeluruh setelah pemilik merotasi password Neon (kredensial lama terveri
 | 3 | 🟠 High | Role enum divergence (7/14/~40) unresolved | Product owner | Sign-off needed before partner RBAC (PROJECT_ARCHITECTURE.md §4) |
 | 4 | 🟠 Medium | Preview deployment serves bundled seed + no server-side favorites (no env injection on ZCode Sites) | — | By design; favorites degrade honestly to device-local; Vercel runbook in DEPLOYMENT_GUIDE.md serves live DB |
 | 5 | 🟡 Medium | WhatsApp OTP login unavailable (gateway + phone auth off) | Engineering | Tab + endpoint explain honestly; activate with WA_OTP_GATEWAY_* |
-| 6 | 🟡 Medium | Partner dashboard is demo-labeled, not session-scoped | Engineering | Phase 3 rest (partner RBAC) |
+| 6 | 🟡 Medium | Partner portal (6 halaman lengkap, batch 4) masih demo-scoped ke Ibu Rahmawati, bukan sesi login | Engineering | Phase 3 rest (partner RBAC); CRUD listing/foto/paket menyusul |
 | 7 | 🟡 Low | Binary assets (logo.jpg, PWA icons) not in git; generated via script from archive | Engineering | `scripts/extract-logo.sh` documented in README/ENVIRONMENT_SETUP |
 | 8 | 🟡 Low | package-lock.json not committed | Engineering | Reproducible via npm install; lockfile too large for content API |
 | 9 | 🟡 Low | Email confirmation required for new accounts (Supabase default) | Product owner | Keep ON for production; can disable in dashboard for instant demo logins |
@@ -159,7 +174,7 @@ Audit menyeluruh setelah pemilik merotasi password Neon (kredensial lama terveri
 ## Testing Status
 
 | Area | Status |
-|---|---|
+|---|---|---
 | Build + typecheck | ✅ Clean |
 | Manual route verification (local + live) | ✅ All 200, content verified |
 | Auth flow (real Supabase) | ✅ Signup + confirmation email + error mapping verified |
