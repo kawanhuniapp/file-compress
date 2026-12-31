@@ -24,8 +24,8 @@ export default function MasukPage() {
           <LoginForm />
           <p className="mt-gutter-md text-center font-body text-body-md text-light-on-surface-variant">
             Belum punya akun?{" "}
-            <Link href="/mitra/dashboard" className="font-label text-label-lg text-light-primary underline decoration-accent decoration-2 underline-offset-4">
-              Daftar sebagai Pencari
+            <Link href="/daftar" className="font-label text-label-lg text-light-primary underline decoration-accent decoration-2 underline-offset-4">
+              Daftar sekarang
             </Link>
           </p>
         </div>

@@ -1,47 +1,74 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { getSupabaseBrowser } from "@/lib/supabase/client";
+import { SUPABASE_AUTH_CONFIGURED } from "@/lib/supabase/public-config";
+
+type Mode = "email" | "whatsapp";
+type State = "idle" | "loading" | "error" | "unavailable" | "needs-confirmation";
+
+/** Maps Supabase auth error messages to honest, actionable Indonesian copy. */
+function friendlyError(codeOrMessage: string): { text: string; state: State } {
+  const m = codeOrMessage.toLowerCase();
+  if (m.includes("invalid login credentials")) {
+    return { text: "Email atau kata sandi salah. Periksa kembali data Anda.", state: "error" };
+  }
+  if (m.includes("email not confirmed")) {
+    return {
+      text: "Email Anda belum dikonfirmasi. Buka tautan konfirmasi yang dikirim ke kotak masuk Anda, lalu coba masuk lagi.",
+      state: "needs-confirmation",
+    };
+  }
+  if (m.includes("user not found")) {
+    return { text: "Akun tidak ditemukan. Silakan daftar terlebih dahulu.", state: "error" };
+  }
+  if (m.includes("too many requests")) {
+    return { text: "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.", state: "error" };
+  }
+  return { text: "Gagal masuk. Periksa kembali data Anda atau coba lagi nanti.", state: "error" };
+}
 
 /**
- * Login form — posts to /api/v1/auth/login. The endpoint is a documented
- * integration stub until the Supabase service key is configured (Phase 3,
- * ENVIRONMENT_SETUP.md): it returns 501 with setup instructions rather than
- * pretending to authenticate.
+ * Login form — REAL Supabase email authentication via the browser SDK
+ * (publishable key; RLS protects data). The WhatsApp-OTP tab stays an honest
+ * "unavailable" state: the Supabase project has phone auth disabled and the
+ * WhatsApp gateway (WA_OTP_GATEWAY_*) is not configured yet.
  */
 export function LoginForm() {
-  const [mode, setMode] = useState<"email" | "whatsapp">("email");
+  const router = useRouter();
+  const [mode, setMode] = useState<Mode>("email");
   const [email, setEmail] = useState("");
-  const [whatsapp, setWhatsatsapp] = useState("");
+  const [whatsapp, setWhatsapp] = useState("");
   const [password, setPassword] = useState("");
-  const [state, setState] = useState<"idle" | "loading" | "error" | "unavailable">("idle");
+  const [state, setState] = useState<State>("idle");
   const [message, setMessage] = useState("");
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (!SUPABASE_AUTH_CONFIGURED) {
+      setState("unavailable");
+      setMessage("Autentikasi belum dikonfigurasi pada server ini.");
+      return;
+    }
+    const supabase = getSupabaseBrowser();
+    if (!supabase) {
+      setState("unavailable");
+      setMessage("Autentikasi belum dikonfigurasi pada server ini.");
+      return;
+    }
     setState("loading");
     setMessage("");
-    try {
-      const res = await fetch("/api/v1/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ mode, email, whatsapp, password }),
-      });
-      const body = await res.json().catch(() => ({}));
-      if (res.status === 501) {
-        setState("unavailable");
-        setMessage(body?.error?.message ?? "Autentikasi belum dikonfigurasi.");
-        return;
-      }
-      if (!res.ok) {
-        setState("error");
-        setMessage(body?.error?.message ?? "Gagal masuk. Periksa kembali data Anda.");
-        return;
-      }
-      setMessage("Berhasil — mengalihkan...");
-    } catch {
-      setState("error");
-      setMessage("Tidak dapat menghubungi server. Coba lagi.");
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) {
+      const friendly = friendlyError(error.message);
+      setState(friendly.state);
+      setMessage(friendly.text);
+      return;
     }
+    setState("idle");
+    setMessage("Berhasil masuk — mengalihkan ke akun Anda...");
+    router.push("/akun");
   }
 
   return (
@@ -53,7 +80,11 @@ export function LoginForm() {
             type="button"
             role="tab"
             aria-selected={mode === m}
-            onClick={() => setMode(m)}
+            onClick={() => {
+              setMode(m);
+              setState("idle");
+              setMessage("");
+            }}
             className={`rounded py-2 font-label text-label-md transition-colors ${
               mode === m ? "bg-light-primary text-light-on-primary" : "text-light-on-surface-variant hover:text-light-primary"
             }`}
@@ -82,11 +113,12 @@ export function LoginForm() {
           <input
             type="tel"
             autoComplete="tel"
-            required
+            inputMode="tel"
+            disabled
             value={whatsapp}
-            onChange={(e) => setWhatsatsapp(e.target.value)}
+            onChange={(e) => setWhatsapp(e.target.value)}
             placeholder="08xx-xxxx-xxxx"
-            className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant"
+            className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant disabled:opacity-50"
           />
         </label>
       )}
@@ -101,13 +133,21 @@ export function LoginForm() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Minimal 8 karakter"
-          className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant"
+          disabled={mode === "whatsapp"}
+          className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant disabled:opacity-50"
         />
       </label>
 
+      {mode === "whatsapp" && (
+        <p className="rounded-md bg-warning-container p-gutter-sm font-body text-body-md text-on-warning-container" role="note">
+          Login via OTP WhatsApp belum tersedia di rilis ini — gateway WhatsApp (WA_OTP_GATEWAY_URL / WA_OTP_GATEWAY_KEY) belum dikonfigurasi.
+          Silakan gunakan tab <strong>Email</strong> untuk masuk.
+        </p>
+      )}
+
       <button
         type="submit"
-        disabled={state === "loading"}
+        disabled={state === "loading" || mode === "whatsapp"}
         className="rounded-md bg-light-primary px-gutter-lg py-3 font-label text-label-lg text-light-on-primary hover:bg-light-secondary disabled:opacity-60"
       >
         {state === "loading" ? "Memproses..." : "Masuk"}
@@ -117,7 +157,7 @@ export function LoginForm() {
         <p
           role="status"
           className={`rounded-md p-gutter-sm font-body text-body-md ${
-            state === "unavailable"
+            state === "unavailable" || state === "needs-confirmation"
               ? "bg-warning-container text-on-warning-container"
               : state === "error"
                 ? "bg-error-container text-on-error-container"
@@ -129,7 +169,9 @@ export function LoginForm() {
       )}
 
       <p className="text-center font-body text-body-sm text-light-on-surface-variant">
-        Setelah masuk, verifikasi OTP 6-digit dikirim via WhatsApp (berlaku 180 detik).
+        {mode === "email"
+          ? "Masuk dengan email & kata sandi Anda. Verifikasi OTP WhatsApp 6-digit (180 detik) aktif setelah gateway dikonfigurasi."
+          : "Metode OTP WhatsApp menyusul."}
       </p>
     </form>
   );

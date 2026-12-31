@@ -1,12 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 
 /**
- * POST /api/v1/auth/login — integration stub (Phase 3).
+ * POST /api/v1/auth/login — server-side login is intentionally NOT wired yet.
  *
- * Supabase Auth is the identity provider (PROJECT_ARCHITECTURE.md §5) and
- * requires NEXT_PUBLIC_SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY to be
- * configured. Until then this endpoint answers 501 with setup instructions
- * instead of pretending to authenticate. Never returns a fake token.
+ * Email/password login is live and happens in the browser via the Supabase SDK
+ * (components/login-form.tsx) — the session is issued and refreshed by
+ * Supabase directly, no server round-trip needed. This route remains the
+ * documented home for the server-issued session flow (WhatsApp OTP login and
+ * session cookies), which activates together with the OTP gateway
+ * (WA_OTP_GATEWAY_*). Until then it answers 501 honestly — never a fake token.
  */
 export async function POST(req: NextRequest) {
   let body: Record<string, unknown> = {};
@@ -32,24 +34,14 @@ export async function POST(req: NextRequest) {
       { status: 422 }
     );
   }
-  const configured = Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY
-  );
-  if (!configured) {
-    return NextResponse.json(
-      {
-        error: {
-          code: "AUTH_NOT_CONFIGURED",
-          message:
-            "Autentikasi belum dikonfigurasi. Set NEXT_PUBLIC_SUPABASE_URL dan SUPABASE_SERVICE_ROLE_KEY sesuai docs/ENVIRONMENT_SETUP.md (Phase 3).",
-        },
-      },
-      { status: 501 }
-    );
-  }
-  // Supabase integration lands in Phase 3 — request shape is already validated.
   return NextResponse.json(
-    { error: { code: "NOT_IMPLEMENTED", message: "Integrasi Supabase Auth dijadwalkan pada Phase 3." } },
+    {
+      error: {
+        code: "USE_CLIENT_AUTH",
+        message:
+          "Login email aktif langsung di browser melalui Supabase SDK (halaman /masuk). Endpoint ini akan menjadi jalur login OTP WhatsApp / sesi server setelah gateway dikonfigurasi (WA_OTP_GATEWAY_URL, WA_OTP_GATEWAY_KEY).",
+      },
+    },
     { status: 501 }
   );
 }
