@@ -17,7 +17,7 @@
 | 1 — Foundation | Next.js + tokens + components + route shells | ✅ Complete | `kawanhuni-app/` — tokens 1:1, fonts, primitives, PWA manifest, typecheck clean |
 | 2 — Database & Backend | Neon live + seed + API v1 | 🟡 First slice | Live Neon seeded (8 listings); API v1 properties/detail/favorites/health live; R2 presign ships as validating 501 stub |
 | 3 — Auth & RBAC | Supabase auth, OTP, sessions, PINs | 🟡 First slice | **Email signup + login REAL** (browser SDK, publishable key); profile endpoint live; OTP WhatsApp honestly 501; RBAC/multi-role pending |
-| 4 — Core App | Public + seeker + partner dashboards | 🟡 Expanded | Landing, search, detail (SSG ×8), login+register, akun hub, favorit (local-first + server sync), pencarian tersimpan, tentang-kami, pusat-bantuan, kebijakan-privasi, partner dashboard shell live |
+| 4 — Core App | Public + seeker + partner dashboards | 🟡 Expanded | Landing, search (+filter kost/harga, mobile bottom nav), detail (SSG ×8), login+register, akun hub, favorit (local-first + server sync), pencarian tersimpan, tentang-kami, pusat-bantuan, kebijakan-privasi, kalkulator-kpr, cek-status, partner dashboard shell live |
 | 5 — Transactions | Bookings, invoices, payments, chats | ⬜ Not started | CTA flows point to WhatsApp (documented interim behavior) |
 | 6 — Ecosystem Batches | ~452 remaining screens | ⬜ Not started | Batched by module group; behind feature flags |
 | 7 — Mobile & PWA | Responsive + manifest + SW | ✅ Core | Responsive layouts + manifest + **service worker (offline shell)** + sitemap + robots live |
@@ -77,11 +77,27 @@
 - ✅ Fixed wrong "Daftar sebagai Pencari" link (pointed to /mitra/dashboard → now /daftar)
 - ✅ Footer: added Perusahaan column + email contact; nav "Tentang Kami"/"Bantuan" now real routes (were page anchors)
 
+### Audit kedua + perbaikan (2027-01-01, batch "sempurna")
+Audit menyeluruh (crawl semua tautan internal 23/23 OK, uji runtime browser sungguhana, cek aset PWA) menemukan & memperbaiki:
+- 🐛 **React #418 hydration mismatch** — `new Date().getFullYear()` di Footer merender tahun build-time (TZ server) vs tahun lokal pengunjung; hanya meledak di halaman client (`/akun`, `/akun/favorit`) karena Footer server-component tidak dieksekusi ulang browser. Fix: `suppressHydrationWarning` pada tahun.
+- 🐛 **Manifest PWA salah ukuran** — mendeklarasikan 512×512 tapi logo asli 399×399. Fix: ikon 192/512 + maskable di-generate deterministik dari arsip desain (`scripts/extract-logo.sh` kini juga membuat `public/icons/`), apple-touch-icon di metadata.
+- 🐛 **CTA "Daftar Menjadi Mitra"** menunjuk dashboard demo → label jujur "Lihat Dashboard Mitra (Demo)" + tombol asli "Daftar Mitra via WhatsApp".
+- ✨ **Mobile bottom navigation** (desain mobile variant): Beranda/Cari/Favorit/Akun, active state, safe-area, tanpa overflow di 390px — sebelumnya di mobile hanya logo header (nav desktop hidden).
+- ✨ **Filter pencarian lengkap**: jenis kost (putra/putri/campur, muncul saat kategori=kost) + rentang harga preset; tersimpan dalam pencarian tersimpan (query v2, kompatibel dengan entri lama).
+- ✨ **`/kalkulator-kpr`** — Cicilan KPR (anuitas: harga/DP/tenor/bunga) + Pajak & Biaya Akad (BPHTB 5%×(Harga−NPOPTKP) per kota, AJB 1%, BBN Rp1,5jt, akad KPR Rp4,5jt, PPh final 2,5%) persis parameter desain kalkulator_pajak_properti_biaya_akad; disclaim estimasi.
+- ✨ **`/cek-status`** + `GET /api/v1/bookings/status?code=INV-KH-YYYYMMDD-XXXX` — lookup nyata ke tabel bookings Neon (migrasi aditif 0004: kolom `invoice_code` unik); 404 jujur untuk kode tak dikenal.
+- SW cache version → v4 (invalidasi shell lama).
+
+### Verification performed this batch (audit kedua)
+- Full-site link crawl 23/23 → 200; semua rute & aset baru 200 (37 halaman statis)
+- Browser test: React #418 HILANG di /akun & /akun/favorit; login error-mapping (akun belum konfirmasi & sandi salah) vs Supabase live; toggle favorit → localStorage → /akun/favorit; simpan pencarian + terapkan; tab WhatsApp jujur (disabled + note); kalkulator anuitas (Rp 4.546.388/bln untuk 400jt/15th/11% — cocok hitung manual) + tab pajak; cek-status 422/404 jujur; bottom nav mobile 390px tanpa overflow horizontal
+- Migrasi 0004 applied on live Neon (kolom invoice_code + 2 indeks unik parsial)
+
 ### Deployment (2026-12-31 → updated 2027-01-01)
 - ✅ Stage: standalone build, no secrets (verified — public auth values only)
 - ✅ Live: https://kawanhuni-g59q.zai-ai.site — cloud health check passed; external verification: all routes 200, API OK, content grep-verified
 
-### Verification performed this batch
+### Verification performed (batch 1 — auth & seeker)
 - `next build` clean (typecheck + SSG ×8); local `next start` all routes 200 (incl. semua halaman & aset baru)
 - Auth end-to-end terhadap project Supabase live: signup nyata (akun dibuat + email konfirmasi terkirim — terbukti via rate-limit resend), login pra-konfirmasi → `email_not_confirmed` (dipetakan jujur di UI)
 - API guards: favorites/profile 401 tanpa/invalid token; `?ids=` filter benar (2 slug); OTP/media/partner stubs 501 dengan instruksi
@@ -115,7 +131,7 @@
 | 4 | 🟠 Medium | Preview deployment serves bundled seed + no server-side favorites (no env injection on ZCode Sites) | — | By design; favorites degrade honestly to device-local; Vercel runbook in DEPLOYMENT_GUIDE.md serves live DB |
 | 5 | 🟡 Medium | WhatsApp OTP login unavailable (gateway + phone auth off) | Engineering | Tab + endpoint explain honestly; activate with WA_OTP_GATEWAY_* |
 | 6 | 🟡 Medium | Partner dashboard is demo-labeled, not session-scoped | Engineering | Phase 3 rest (partner RBAC) |
-| 7 | 🟡 Low | Binary assets (logo.jpg) not in git; extracted via script from archive | Engineering | `scripts/extract-logo.sh` documented in README/ENVIRONMENT_SETUP |
+| 7 | 🟡 Low | Binary assets (logo.jpg, PWA icons) not in git; generated via script from archive | Engineering | `scripts/extract-logo.sh` documented in README/ENVIRONMENT_SETUP |
 | 8 | 🟡 Low | package-lock.json not committed | Engineering | Reproducible via npm install; lockfile too large for content API |
 | 9 | 🟡 Low | Email confirmation required for new accounts (Supabase default) | Product owner | Keep ON for production; can disable in dashboard for instant demo logins |
 
