@@ -1,0 +1,777 @@
+[
+ {
+  "id": "aaaa0001-0000-4000-8000-000000000004",
+  "slug": "cluster-griya-panakkukang-asri",
+  "title": "Cluster Griya Panakkukang Asri Tipe 54",
+  "property_type": "rumah",
+  "listing_purpose": "jual",
+  "kost_type": null,
+  "province": "Sulawesi Selatan",
+  "city": "Kota Makassar",
+  "district": "Panakkukang",
+  "address_detail": "Jl. Bougenville, Panakkukang, Makassar",
+  "price_idr": 785000000,
+  "price_period": "sekali_beli",
+  "deposit_idr": 0,
+  "land_area_m2": 120,
+  "building_area_m2": 54,
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "facilities": [
+   "Bisa KPR",
+   "One-Gate System",
+   "Carport",
+   "Taman Depan",
+   "SHM"
+  ],
+  "description": "Rumah tipe 54 siap huni di cluster asri Panakkukang dengan taman depan, carport, dan legalitas SHM. Bisa KPR melalui bank rekanan.",
+  "is_instant_survey": false,
+  "is_featured_in_app": false,
+  "quality_score": 82,
+  "units": [
+   {
+    "room_name": "Tipe 54 Panakkukang",
+    "room_size_label": "3 KT (4x4, 3x3.5, 3x3) • 2 KM (2x2) • Carport",
+    "monthly_price_idr": 785000000,
+    "total_units": 2,
+    "available_units": 2,
+    "amenities": [
+     "Bisa KPR",
+     "Siap Huni",
+     "SHM"
+    ]
+   }
+  ],
+  "room_dimensions": [
+   {
+    "room_type": "carport_parkir",
+    "room_label": "Carport",
+    "dimension_label": "3 x 5 m (15 m²)"
+   },
+   {
+    "room_type": "kamar_mandi",
+    "room_label": "Kamar Mandi",
+    "dimension_label": "2 x 2 m (4 m²)"
+   },
+   {
+    "room_type": "kamar_tidur",
+    "room_label": "Kamar Tidur Anak 1",
+    "dimension_label": "3 x 3.5 m (10.5 m²)"
+   },
+   {
+    "room_type": "kamar_tidur",
+    "room_label": "Kamar Tidur Anak 2",
+    "dimension_label": "3 x 3 m (9 m²)"
+   },
+   {
+    "room_type": "kamar_tidur",
+    "room_label": "Kamar Tidur Utama",
+    "dimension_label": "4 x 4 m (16 m²)"
+   }
+  ],
+  "media": [
+   {
+    "asset_scope": "property_cover",
+    "cdn_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1258228bd351.jpg",
+    "sort_order": 0,
+    "is_primary": true
+   },
+   {
+    "asset_scope": "property_gallery",
+    "cdn_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2b58d0f668ca.jpg",
+    "sort_order": 1,
+    "is_primary": false
+   }
+  ],
+  "survey_slots": [],
+  "partner_id": "11111111-1111-4111-8111-111111111107"
+ },
+ {
+  "id": "aaaa0001-0000-4000-8000-000000000003",
+  "slug": "cluster-taman-losari-residence",
+  "title": "Cluster Taman Losari Residence",
+  "property_type": "rumah",
+  "listing_purpose": "jual",
+  "kost_type": null,
+  "province": "Sulawesi Selatan",
+  "city": "Kota Makassar",
+  "district": "Panakkukang",
+  "address_detail": "Kawasan Panakkukang, Kota Makassar",
+  "price_idr": 685000000,
+  "price_period": "sekali_beli",
+  "deposit_idr": 0,
+  "land_area_m2": 98,
+  "building_area_m2": 45,
+  "bedrooms": 2,
+  "bathrooms": 1,
+  "facilities": [
+   "One-Gate System 24 Jam",
+   "SHM Pecah Per Unit",
+   "Taman Cluster",
+   "Carport",
+   "Playground Anak"
+  ],
+  "description": "Hunian klaster modern di kawasan strategis Panakkukang Makassar dengan keamanan one-gate system 24 jam, legalitas SHM pecah per unit, dan dukungan KPR bank rekanan.",
+  "is_instant_survey": false,
+  "is_featured_in_app": true,
+  "quality_score": 90,
+  "units": [
+   {
+    "room_name": "Tipe 45 / 84",
+    "room_size_label": "2 KT (4x4 & 3x3) • 1 KM (2x2) • R. Tamu 4x5 • Carport 3x5",
+    "monthly_price_idr": 685000000,
+    "total_units": 4,
+    "available_units": 4,
+    "amenities": [
+     "Siap Huni",
+     "SHM"
+    ]
+   },
+   {
+    "room_name": "Tipe 60 / 98",
+    "room_size_label": "3 KT (4x4, 3x3.5, 3x3) • 2 KM (2x2) • Taman Belakang 3x4",
+    "monthly_price_idr": 860000000,
+    "total_units": 2,
+    "available_units": 2,
+    "amenities": [
+     "Siap Huni",
+     "SHM",
+     "Taman"
+    ]
+   }
+  ],
+  "room_dimensions": [
+   {
+    "room_type": "carport_parkir",
+    "room_label": "Carport & Teras",
+    "dimension_label": "3 x 5 m (15 m²)"
+   },
+   {
+    "room_type": "dapur",
+    "room_label": "Dapur & Ruang Makan",
+    "dimension_label": "3 x 3.5 m (10.5 m²)"
+   },
+   {
+    "room_type": "kamar_mandi",
+    "room_label": "Kamar Mandi",
+    "dimension_label": "2 x 2 m (4 m²)"
+   },
+   {
+    "room_type": "kamar_tidur",
+    "room_label": "Kamar Tidur Anak",
+    "dimension_label": "3 x 3 m (9 m²)"
+   },
+   {
+    "room_type": "kamar_tidur",
+    "room_label": "Kamar Tidur Utama",
+    "dimension_label": "4 x 4 m (16 m²)"
+   },
+   {
+    "room_type": "ruang_tamu",
+    "room_label": "Ruang Tamu & Keluarga",
+    "dimension_label": "4 x 5 m (20 m²)"
+   }
+  ],
+  "media": [
+   {
+    "asset_scope": "property_cover",
+    "cdn_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/cebbf7ed0dfc.png",
+    "sort_order": 0,
+    "is_primary": true
+   },
+   {
+    "asset_scope": "property_gallery",
+    "cdn_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c9dbd9ac79a3.jpg",
+    "sort_order": 1,
+    "is_primary": false
+   },
+   {
+    "asset_scope": "property_gallery",
+    "cdn_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b02cf332b4eb.jpg",
+    "sort_order": 2,
+    "is_primary": false
+   }
+  ],
+  "survey_slots": [],
+  "partner_id": "11111111-1111-4111-8111-111111111102"
+ },
+ {
+  "id": "aaaa0001-0000-4000-8000-000000000002",
+  "slug": "kost-eksklusif-tadulako-palu",
+  "title": "Kost Eksklusif Tadulako Residence",
+  "property_type": "kost",
+  "listing_purpose": "sewa",
+  "kost_type": "campur",
+  "province": "Sulawesi Tengah",
+  "city": "Kota Palu",
+  "district": "Mantikulore",
+  "address_detail": "Jl. Mohammad Yamin, Kec. Mantikulore, Kota Palu",
+  "price_idr": 1350000,
+  "price_period": "bulan",
+  "deposit_idr": 675000,
+  "land_area_m2": 400,
+  "building_area_m2": 300,
+  "bedrooms": 1,
+  "bathrooms": 1,
+  "facilities": [
+   "AC",
+   "Wi-Fi",
+   "Kamar Mandi Dalam",
+   "Keamanan 24 Jam",
+   "Laundry Area"
+  ],
+  "description": "Kost eksklusif dekat Universitas Tadulako dengan kamar ber-AC, keamanan 24 jam, dan area laundry bersama. Cocok untuk mahasiswa dan profesional muda.",
+  "is_instant_survey": true,
+  "is_featured_in_app": true,
+  "quality_score": 84,
+  "units": [
+   {
+    "room_name": "Kamar Eksklusif AC",
+    "room_size_label": "Kamar 3.5x4 m • KM Dalam 2x2 m",
+    "monthly_price_idr": 1350000,
+    "total_units": 3,
+    "available_units": 3,
+    "amenities": [
+     "AC",
+     "Wi-Fi",
+     "Kasur",
+     "Lemari"
+    ]
+   }
+  ],
+  "room_dimensions": [
+   {
+    "room_type": "dapur",
+    "room_label": "Dapur Bersama",
+    "dimension_label": "3 x 3 m (9 m²)"
+   },
+   {
+    "room_type": "kamar_mandi",
+    "room_label": "Kamar Mandi Dalam",
+    "dimension_label": "2 x 2 m (4 m²)"
+   },
+   {
+    "room_type": "kamar_tidur",
+    "room_label": "Kamar Eksklusif AC",
+    "dimension_label": "3.5 x 4 m (14 m²)"
+   }
+  ],
+  "media": [
+   {
+    "asset_scope": "property_cover",
+    "cdn_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5a0a62144bbf.jpeg",
+    "sort_order": 0,
+    "is_primary": true
+   },
+   {
+    "asset_scope": "property_gallery",
+    "cdn_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/deb3d61297f3.jpg",
+    "sort_order": 1,
+    "is_primary": false
+   },
+   {
+    "asset_scope": "property_gallery",
+    "cdn_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/345495e6a371.jpg",
+    "sort_order": 2,
+    "is_primary": false
+   }
+  ],
+  "survey_slots": [
+   {
+    "available_date": "2027-01-01",
+    "slot_window": "10:00 - 12:00 WITA"
+   }
+  ],
+  "partner_id": "11111111-1111-4111-8111-111111111101"
+ },
+ {
+  "id": "aaaa0001-0000-4000-8000-000000000008",
+  "slug": "kost-putra-maju-mamuju",
+  "title": "Kost Putra Maju Mamuju",
+  "property_type": "kost",
+  "listing_purpose": "sewa",
+  "kost_type": "putra",
+  "province": "Sulawesi Barat",
+  "city": "Kota Mamuju",
+  "district": "Mamuju Tengah",
+  "address_detail": "Jl. Abdul Rachman Saleh, Kec. Mamuju, Kota Mamuju",
+  "price_idr": 850000,
+  "price_period": "bulan",
+  "deposit_idr": 425000,
+  "land_area_m2": 250,
+  "building_area_m2": 180,
+  "bedrooms": 1,
+  "bathrooms": 1,
+  "facilities": [
+   "Wi-Fi",
+   "Dapur Bersama",
+   "Parkir Motor",
+   "Kamar Mandi Dalam"
+  ],
+  "description": "Kost putra bersih dan terjangkau di pusat Kota Mamuju, dekat perkantoran dan pasar, dengan kamar mandi dalam di setiap kamar.",
+  "is_instant_survey": false,
+  "is_featured_in_app": false,
+  "quality_score": 76,
+  "units": [
+   {
+    "room_name": "Kamar Standar KM Dalam",
+    "room_size_label": "Kamar 3x3.5 m • KM Dalam 1.5x2 m",
+    "monthly_price_idr": 850000,
+    "total_units": 6,
+    "available_units": 6,
+    "amenities": [
+     "Kasur",
+     "Lemari",
+     "Wi-Fi"
+    ]
+   }
+  ],
+  "room_dimensions": [
+   {
+    "room_type": "dapur",
+    "room_label": "Dapur Bersama",
+    "dimension_label": "3 x 3 m (9 m²)"
+   },
+   {
+    "room_type": "kamar_mandi",
+    "room_label": "Kamar Mandi Dalam",
+    "dimension_label": "1.5 x 2 m (3 m²)"
+   },
+   {
+    "room_type": "kamar_tidur",
+    "room_label": "Kamar Standar",
+    "dimension_label": "3 x 3.5 m (10.5 m²)"
+   }
+  ],
+  "media": [
+   {
+    "asset_scope": "property_cover",
+    "cdn_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0eb874bf8f92.jpg",
+    "sort_order": 0,
+    "is_primary": true
+   },
+   {
+    "asset_scope": "property_gallery",
+    "cdn_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5da3ebe75269.jpg",
+    "sort_order": 1,
+    "is_primary": false
+   }
+  ],
+  "survey_slots": [],
+  "partner_id": "11111111-1111-4111-8111-111111111106"
+ },
+ {
+  "id": "aaaa0001-0000-4000-8000-000000000001",
+  "slug": "kost-putri-harmoni-palu-selatan",
+  "title": "Kost Putri Harmoni Palu Selatan",
+  "property_type": "kost",
+  "listing_purpose": "sewa",
+  "kost_type": "putri",
+  "province": "Sulawesi Tengah",
+  "city": "Kota Palu",
+  "district": "Palu Selatan",
+  "address_detail": "Jl. Dewi Sartika No. 42, Kel. Birobuli Utara, Kec. Palu Selatan, Kota Palu",
+  "price_idr": 1250000,
+  "price_period": "bulan",
+  "deposit_idr": 625000,
+  "land_area_m2": 320,
+  "building_area_m2": 240,
+  "bedrooms": 1,
+  "bathrooms": 1,
+  "facilities": [
+   "CCTV 24 Jam",
+   "Dapur Bersama",
+   "Parkir Motor Beratap",
+   "Akses Gerbang Khusus Penghuni",
+   "Wi-Fi"
+  ],
+  "description": "Bangunan kost dua lantai yang tenang dan aman, berjarak 5 menit dari area perkantoran dan kampus di Palu Selatan. Dilengkapi dapur bersama, area parkir motor beratap, CCTV 24 jam, dan akses gerbang khusus penghuni.",
+  "is_instant_survey": true,
+  "is_featured_in_app": true,
+  "quality_score": 88,
+  "units": [
+   {
+    "room_name": "Tipe Standar Kipas",
+    "room_size_label": "Kamar 3x4 m • KM Dalam 1.5x2 m",
+    "monthly_price_idr": 1250000,
+    "total_units": 3,
+    "available_units": 3,
+    "amenities": [
+     "Kasur",
+     "Lemari",
+     "Meja Belajar",
+     "Kipas"
+    ]
+   },
+   {
+    "room_name": "Tipe Eksklusif AC",
+    "room_size_label": "Kamar 4x4 m • KM Dalam 2x2 m • Balkon 1.5x3 m",
+    "monthly_price_idr": 1850000,
+    "total_units": 1,
+    "available_units": 1,
+    "amenities": [
+     "AC",
+     "Wi-Fi",
+     "Kasur",
+     "Lemari",
+     "Balkon"
+    ]
+   }
+  ],
+  "room_dimensions": [
+   {
+    "room_type": "carport_parkir",
+    "room_label": "Parkir Motor Beratap",
+    "dimension_label": "3 x 6 m (18 m²)"
+   },
+   {
+    "room_type": "dapur",
+    "room_label": "Dapur Bersama",
+    "dimension_label": "3 x 4 m (12 m²)"
+   },
+   {
+    "room_type": "kamar_mandi",
+    "room_label": "Kamar Mandi Dalam",
+    "dimension_label": "1.5 x 2 m (3 m²)"
+   },
+   {
+    "room_type": "kamar_tidur",
+    "room_label": "Kamar Tidur Eksklusif",
+    "dimension_label": "4 x 4 m (16 m²)"
+   },
+   {
+    "room_type": "kamar_tidur",
+    "room_label": "Kamar Tidur Standar",
+    "dimension_label": "3 x 4 m (12 m²)"
+   },
+   {
+    "room_type": "ruang_santai",
+    "room_label": "Ruang Santai / Komunal",
+    "dimension_label": "4 x 5 m (20 m²)"
+   }
+  ],
+  "media": [
+   {
+    "asset_scope": "property_cover",
+    "cdn_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c961bd2166ac.jpg",
+    "sort_order": 0,
+    "is_primary": true
+   },
+   {
+    "asset_scope": "property_gallery",
+    "cdn_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c36d6be736ae.jpg",
+    "sort_order": 1,
+    "is_primary": false
+   },
+   {
+    "asset_scope": "property_gallery",
+    "cdn_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b0e7f3085dad.jpg",
+    "sort_order": 2,
+    "is_primary": false
+   },
+   {
+    "asset_scope": "property_gallery",
+    "cdn_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d015e4694eaf.jpeg",
+    "sort_order": 3,
+    "is_primary": false
+   }
+  ],
+  "survey_slots": [
+   {
+    "available_date": "2026-12-31",
+    "slot_window": "10:00 - 12:00 WITA"
+   },
+   {
+    "available_date": "2026-12-31",
+    "slot_window": "14:00 - 16:00 WITA"
+   }
+  ],
+  "partner_id": "11111111-1111-4111-8111-111111111101"
+ },
+ {
+  "id": "aaaa0001-0000-4000-8000-000000000005",
+  "slug": "ruko-3-lantai-boulevard-manado",
+  "title": "Ruko 3 Lantai Boulevard",
+  "property_type": "ruko",
+  "listing_purpose": "sewa",
+  "kost_type": null,
+  "province": "Sulawesi Utara",
+  "city": "Kota Manado",
+  "district": "Sario",
+  "address_detail": "Koridor Boulevard, Kec. Sario, Kota Manado",
+  "price_idr": 95000000,
+  "price_period": "tahun",
+  "deposit_idr": 95000000,
+  "land_area_m2": 45,
+  "building_area_m2": 180,
+  "bedrooms": 0,
+  "bathrooms": 3,
+  "facilities": [
+   "Listrik 4400 VA",
+   "Parkir Depan 5x5 m",
+   "3 Lantai Siap Pakai",
+   "Lokasi Koridor Bisnis"
+  ],
+  "description": "Ruko 3 lantai di koridor bisnis Boulevard Manado, sangat strategis untuk kantor cabang, klinik, showroom, maupun usaha ritel modern.",
+  "is_instant_survey": false,
+  "is_featured_in_app": true,
+  "quality_score": 86,
+  "units": [
+   {
+    "room_name": "Unit Ruko Boulevard Utama",
+    "room_size_label": "Area Usaha 5x12 m • KM tiap lantai • Parkir 5x5 m",
+    "monthly_price_idr": 95000000,
+    "total_units": 1,
+    "available_units": 1,
+    "amenities": [
+     "4400 VA",
+     "Siap Pakai"
+    ]
+   }
+  ],
+  "room_dimensions": [
+   {
+    "room_type": "area_usaha",
+    "room_label": "Area Usaha Lt. 1",
+    "dimension_label": "5 x 12 m (60 m²)"
+   },
+   {
+    "room_type": "carport_parkir",
+    "room_label": "Area Parkir Depan",
+    "dimension_label": "5 x 5 m (25 m²)"
+   },
+   {
+    "room_type": "gudang",
+    "room_label": "Pantry / Gudang",
+    "dimension_label": "2.5 x 3 m (7.5 m²)"
+   },
+   {
+    "room_type": "kamar_mandi",
+    "room_label": "Kamar Mandi (3 Unit)",
+    "dimension_label": "1.5 x 2 m (3 m²)"
+   },
+   {
+    "room_type": "ruang_kantor",
+    "room_label": "Ruang Kantor Lt. 2",
+    "dimension_label": "5 x 12 m (60 m²)"
+   },
+   {
+    "room_type": "ruang_serbaguna",
+    "room_label": "Ruang Serbaguna Lt. 3",
+    "dimension_label": "5 x 12 m (60 m²)"
+   }
+  ],
+  "media": [
+   {
+    "asset_scope": "property_cover",
+    "cdn_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/bfbc3c825ad1.jpg",
+    "sort_order": 0,
+    "is_primary": true
+   },
+   {
+    "asset_scope": "property_gallery",
+    "cdn_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/48e129d29a6a.jpg",
+    "sort_order": 1,
+    "is_primary": false
+   },
+   {
+    "asset_scope": "property_gallery",
+    "cdn_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/04b7a5781309.jpg",
+    "sort_order": 2,
+    "is_primary": false
+   }
+  ],
+  "survey_slots": [],
+  "partner_id": "11111111-1111-4111-8111-111111111103"
+ },
+ {
+  "id": "aaaa0001-0000-4000-8000-000000000007",
+  "slug": "rumah-keluarga-hulonthalangi-gorontalo",
+  "title": "Rumah Keluarga Hulonthalangi Asri",
+  "property_type": "rumah",
+  "listing_purpose": "sewa",
+  "kost_type": null,
+  "province": "Gorontalo",
+  "city": "Kota Gorontalo",
+  "district": "Kota Selatan",
+  "address_detail": "Kec. Kota Selatan, Kota Gorontalo",
+  "price_idr": 28000000,
+  "price_period": "tahun",
+  "deposit_idr": 28000000,
+  "land_area_m2": 120,
+  "building_area_m2": 70,
+  "bedrooms": 3,
+  "bathrooms": 1,
+  "facilities": [
+   "Halaman Luas",
+   "Dapur",
+   "Carport",
+   "Lingkungan Keluarga"
+  ],
+  "description": "Rumah keluarga satu lantai yang asri di Kota Selatan Gorontalo dengan halaman luas untuk anak bermain dan lingkungan tetangga yang ramah.",
+  "is_instant_survey": false,
+  "is_featured_in_app": false,
+  "quality_score": 78,
+  "units": [
+   {
+    "room_name": "Rumah Hulonthalangi",
+    "room_size_label": "3 KT • 1 KM • R. Tamu 4x4 • Dapur 3x3",
+    "monthly_price_idr": 28000000,
+    "total_units": 1,
+    "available_units": 1,
+    "amenities": [
+     "Halaman",
+     "Carport"
+    ]
+   }
+  ],
+  "room_dimensions": [
+   {
+    "room_type": "dapur",
+    "room_label": "Dapur",
+    "dimension_label": "3 x 3 m (9 m²)"
+   },
+   {
+    "room_type": "kamar_mandi",
+    "room_label": "Kamar Mandi",
+    "dimension_label": "1.5 x 2 m (3 m²)"
+   },
+   {
+    "room_type": "kamar_tidur",
+    "room_label": "Kamar Tidur Utama",
+    "dimension_label": "3 x 4 m (12 m²)"
+   },
+   {
+    "room_type": "ruang_tamu",
+    "room_label": "Ruang Tamu",
+    "dimension_label": "4 x 4 m (16 m²)"
+   }
+  ],
+  "media": [
+   {
+    "asset_scope": "property_cover",
+    "cdn_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/391fe6f7a95b.jpeg",
+    "sort_order": 0,
+    "is_primary": true
+   },
+   {
+    "asset_scope": "property_gallery",
+    "cdn_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8fdc8760316e.jpg",
+    "sort_order": 1,
+    "is_primary": false
+   }
+  ],
+  "survey_slots": [],
+  "partner_id": "11111111-1111-4111-8111-111111111105"
+ },
+ {
+  "id": "aaaa0001-0000-4000-8000-000000000006",
+  "slug": "vila-homestay-teluk-kendari",
+  "title": "Vila & Homestay Teluk Kendari",
+  "property_type": "villa",
+  "listing_purpose": "harian",
+  "kost_type": null,
+  "province": "Sulawesi Tenggara",
+  "city": "Kota Kendari",
+  "district": "Mandonga",
+  "address_detail": "Kec. Mandonga, Kota Kendari",
+  "price_idr": 450000,
+  "price_period": "hari",
+  "deposit_idr": 0,
+  "land_area_m2": 500,
+  "building_area_m2": 280,
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "facilities": [
+   "Kolam Renang",
+   "Sarapan",
+   "Panorama Teluk",
+   "Wi-Fi",
+   "Area Bersantai Keluarga"
+  ],
+  "description": "Akomodasi nyaman dengan panorama langsung Teluk Kendari, dilengkapi kolam renang, area bersantai keluarga, dan akses mudah ke pusat kota Mandonga.",
+  "is_instant_survey": false,
+  "is_featured_in_app": true,
+  "quality_score": 87,
+  "units": [
+   {
+    "room_name": "Kamar Deluxe Teluk",
+    "room_size_label": "Kamar 4x5 m • KM Dalam 2x2.5 m • Balkon 2x4 m",
+    "monthly_price_idr": 450000,
+    "total_units": 3,
+    "available_units": 3,
+    "amenities": [
+     "Sarapan",
+     "AC",
+     "Wi-Fi"
+    ]
+   },
+   {
+    "room_name": "Vila Keluarga 3 Kamar",
+    "room_size_label": "3 KT (4x4) • 2 KM (2x2.5) • R. Keluarga 5x6 • Kolam",
+    "monthly_price_idr": 1250000,
+    "total_units": 1,
+    "available_units": 1,
+    "amenities": [
+     "Kolam Renang",
+     "Sarapan",
+     "Dapur"
+    ]
+   }
+  ],
+  "room_dimensions": [
+   {
+    "room_type": "dapur",
+    "room_label": "Dapur & Ruang Makan",
+    "dimension_label": "3.5 x 4 m (14 m²)"
+   },
+   {
+    "room_type": "kamar_mandi",
+    "room_label": "Kamar Mandi Dalam",
+    "dimension_label": "2 x 2.5 m (5 m²)"
+   },
+   {
+    "room_type": "kamar_tidur",
+    "room_label": "Kamar Tidur Tamu",
+    "dimension_label": "3.5 x 4 m (14 m²)"
+   },
+   {
+    "room_type": "kamar_tidur",
+    "room_label": "Kamar Tidur Utama",
+    "dimension_label": "4 x 5 m (20 m²)"
+   },
+   {
+    "room_type": "ruang_tamu",
+    "room_label": "Ruang Keluarga",
+    "dimension_label": "5 x 6 m (30 m²)"
+   },
+   {
+    "room_type": "teras",
+    "room_label": "Teras & Kolam Renang",
+    "dimension_label": "3 x 6 m (18 m²)"
+   }
+  ],
+  "media": [
+   {
+    "asset_scope": "property_cover",
+    "cdn_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/cd7fd3e0e290.jpg",
+    "sort_order": 0,
+    "is_primary": true
+   },
+   {
+    "asset_scope": "property_gallery",
+    "cdn_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1b5b4c51fc63.jpeg",
+    "sort_order": 1,
+    "is_primary": false
+   },
+   {
+    "asset_scope": "property_gallery",
+    "cdn_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b332dc144da0.jpg",
+    "sort_order": 2,
+    "is_primary": false
+   }
+  ],
+  "survey_slots": [],
+  "partner_id": "11111111-1111-4111-8111-111111111104"
+ }
+]
