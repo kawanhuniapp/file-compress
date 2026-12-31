@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Verified, Zap } from "lucide-react";
 import { Chip } from "@/components/ui";
+import { FavoriteButton } from "@/components/favorite-button";
 import { formatRupiah, formatRupiahShort, pricePeriodLabel } from "@/lib/utils";
 import type { PropertySummary } from "@/lib/data/listings";
 
@@ -31,6 +32,7 @@ export function PropertyCard({ property }: { property: PropertySummary }) {
             </Chip>
           )}
         </div>
+        <FavoriteButton propertyId={p.id} variant="card" />
       </div>
       <div className="flex flex-1 flex-col gap-gutter-sm p-gutter-md">
         <div className="flex items-start justify-between gap-gutter-sm">

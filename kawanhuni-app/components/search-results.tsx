@@ -1,8 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search, SlidersHorizontal } from "lucide-react";
+import { BookmarkPlus, Search, SlidersHorizontal, X } from "lucide-react";
 import { PropertyCard } from "@/components/property-card";
+import { useSavedSearches, type SavedSearch } from "@/lib/hooks/use-saved-searches";
 import type { PropertySummary } from "@/lib/data/listings";
 
 const PROVINCES = ["semua", "Sulawesi Selatan", "Sulawesi Utara", "Sulawesi Tengah", "Sulawesi Tenggara", "Gorontalo", "Sulawesi Barat"];
@@ -25,13 +26,21 @@ export function SearchResults({
   initial,
 }: {
   listings: PropertySummary[];
-  initial: { q: string; provinsi: string; tipe: string };
+  initial: { q: string; provinsi: string; tipe: string; tujuan?: string };
 }) {
   const [q, setQ] = useState(initial.q);
   const [province, setProvince] = useState(initial.provinsi);
   const [type, setType] = useState(initial.tipe);
-  const [purpose, setPurpose] = useState("semua");
+  const [purpose, setPurpose] = useState(initial.tujuan ?? "semua");
   const [showFilters, setShowFilters] = useState(false);
+  const { list: saved, add, remove } = useSavedSearches();
+
+  function applySaved(s: SavedSearch) {
+    setQ(s.query.q);
+    setProvince(s.query.provinsi);
+    setType(s.query.tipe);
+    setPurpose(s.query.tujuan);
+  }
 
   const results = useMemo(() => {
     const needle = q.trim().toLowerCase();
@@ -96,9 +105,46 @@ export function SearchResults({
             </select>
           </label>
         </div>
-        <p className="font-body text-body-md text-light-on-surface-variant" role="status">
-          Menampilkan <span className="font-label tabular-nums text-light-primary">{results.length}</span> properti
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <p className="font-body text-body-md text-light-on-surface-variant" role="status">
+            Menampilkan <span className="font-label tabular-nums text-light-primary">{results.length}</span> properti
+          </p>
+          <button
+            onClick={() => add({ q, provinsi: province, tipe: type, tujuan: purpose })}
+            className="inline-flex items-center gap-1 rounded-md border border-light-outline-variant px-gutter-md py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low"
+            aria-label="Simpan pencarian saat ini"
+          >
+            <BookmarkPlus aria-hidden className="h-4 w-4" /> Simpan Pencarian
+          </button>
+        </div>
+
+        {saved.length > 0 && (
+          <div className="flex flex-col gap-gutter-xs rounded-md bg-light-surface-container-low p-gutter-sm">
+            <span className="font-label text-label-sm text-light-on-surface-variant">
+              Pencarian tersimpan (di perangkat ini):
+            </span>
+            <div className="flex flex-wrap gap-gutter-sm">
+              {saved.map((s) => (
+                <span
+                  key={s.id}
+                  className="inline-flex items-center gap-1 rounded-full border border-light-outline-variant bg-light-surface pl-gutter-md pr-1 py-1 font-body text-body-sm text-light-on-surface"
+                >
+                  <button onClick={() => applySaved(s)} className="hover:text-accent" title="Terapkan pencarian ini">
+                    {s.label}
+                  </button>
+                  <button
+                    onClick={() => remove(s.id)}
+                    aria-label={`Hapus pencarian ${s.label}`}
+                    className="flex h-5 w-5 items-center justify-center rounded-full hover:bg-error-container hover:text-on-error-container"
+                  >
+                    <X aria-hidden className="h-3 w-3" />
+                  </button>
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+
         {results.length === 0 ? (
           <div className="flex flex-col items-center gap-gutter-sm rounded-lg border border-dashed border-light-outline px-gutter-lg py-section text-center">
             <p className="font-title text-title-md text-light-primary">Belum ada properti yang cocok</p>

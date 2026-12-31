@@ -7,6 +7,7 @@ import { Footer } from "@/components/footer";
 import { Chip } from "@/components/ui";
 import { Gallery } from "@/components/gallery";
 import { UnitTabs } from "@/components/unit-tabs";
+import { FavoriteButton } from "@/components/favorite-button";
 import { getListingBySlug, getAllSlugs, pricePeriodLabel, propertyTypeLabel, purposeLabel } from "@/lib/data/listings";
 import { formatRupiah } from "@/lib/utils";
 
@@ -179,6 +180,7 @@ export default async function DetailPropertiPage({ params }: { params: Promise<{
                 >
                   Hubungi Mitra via WhatsApp
                 </a>
+                <FavoriteButton propertyId={p.id} variant="inline" />
                 <a
                   href={`https://wa.me/6285150531024?text=${encodeURIComponent(`Halo, saya ingin menjadwalkan booking fee untuk ${p.title}.`)}`}
                   className="inline-flex items-center justify-center rounded-md border border-light-primary px-gutter-lg py-2.5 font-label text-label-md text-light-primary hover:bg-light-surface-container-low"

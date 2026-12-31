@@ -17,6 +17,7 @@ export default async function SearchPage({
     q: typeof params.q === "string" ? params.q : "",
     provinsi: typeof params.provinsi === "string" ? params.provinsi : "semua",
     tipe: typeof params.tipe === "string" ? params.tipe : "semua",
+    tujuan: typeof params.tujuan === "string" ? params.tujuan : "semua",
   };
   const listings = await getListings();
   return (

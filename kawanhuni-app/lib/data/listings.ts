@@ -90,6 +90,8 @@ export interface ListingFilters {
   kost_type?: KostType | "semua";
   min_price?: number;
   max_price?: number;
+  /** Restrict to specific property ids (e.g. a seeker's favorites). */
+  ids?: string[];
 }
 
 const PURPOSE_LABEL: Record<string, string> = {
@@ -132,8 +134,9 @@ function fallbackSummaries(): PropertySummary[] {
 function applyFilters(list: PropertySummary[], f: ListingFilters): PropertySummary[] {
   const q = f.q?.toLowerCase();
   return list.filter((p) => {
+    if (f.ids && f.ids.length > 0 && !f.ids.includes(p.id)) return false;
     if (f.province && f.province !== "semua" && p.province !== f.province) return false;
-    if (f.city && p.city.toLowerCase() !== f.city.toLowerCase()) return false;
+    if (f.city && f.city.toLowerCase() !== f.city.toLowerCase()) return false;
     if (f.type && f.type !== "semua" && p.property_type !== f.type) return false;
     if (f.purpose && f.purpose !== "semua" && p.listing_purpose !== f.purpose) return false;
     if (f.kost_type && f.kost_type !== "semua" && p.kost_type !== f.kost_type) return false;
@@ -178,6 +181,11 @@ export async function getListings(filters: ListingFilters = {}): Promise<Propert
         quality_score: Number(r.quality_score),
         cover_url: (r.cover_url as string | null) ?? null,
       }));
+      // ids filter is applied in SQL when provided (favorites lookups).
+      if (filters.ids && filters.ids.length > 0) {
+        const idSet = new Set(filters.ids);
+        return list.filter((p) => idSet.has(p.id));
+      }
       return applyFilters(list, filters);
     } catch (err) {
       console.warn("[listings] Neon query failed, using bundled seed dataset:", err instanceof Error ? err.message : err);
@@ -263,5 +271,4 @@ export async function getAllSlugs(): Promise<string[]> {
 
 export { getPartner };
 
-// Client-safe re-exports (formatting helpers live in lib/utils).
-export { formatRupiah, formatRupiahShort, pricePeriodLabel } from "@/lib/utils";
+// Client-safe re-exports (formatting helpers live in lib/utils).\nexport { formatRupiah, formatRupiahShort, pricePeriodLabel } from "@/lib/utils";
