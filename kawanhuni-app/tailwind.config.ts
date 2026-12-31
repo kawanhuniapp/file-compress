@@ -1,0 +1,106 @@
+import type { Config } from "tailwindcss";
+
+/**
+ * KawanHuni design tokens — extracted 1:1 from kawanhuni_design_system.md
+ * (identical to the inline tailwind config in every Stitch code.html export).
+ * Source of truth: kawanhuni_design_system.md + panduan_integrasi_handoff_developer.md §1.
+ */
+const config: Config = {
+  darkMode: "class",
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}"],
+  theme: {
+    extend: {
+      colors: {
+        "deep-navy": "#09245C",
+        "soft-blue-white": "#F1F6FC",
+        "bright-cyan": "#079FEA",
+        accent: "#079FEA",
+        "on-accent": "#001E31",
+        "accent-container": "#E7F2FF",
+        "on-accent-container": "#003350",
+        success: "#006E2D",
+        "on-success": "#FFFFFF",
+        "success-container": "#C5FFC8",
+        "on-success-container": "#002109",
+        warning: "#904D00",
+        "on-warning": "#FFFFFF",
+        "warning-container": "#FFEDE3",
+        "on-warning-container": "#2F1500",
+        error: "#BA1A1A",
+        "on-error": "#FFFFFF",
+        "error-container": "#FFEDEA",
+        "on-error-container": "#410002",
+        "light-primary": "#09245C",
+        "light-on-primary": "#FFFFFF",
+        "light-primary-container": "#DBE1FF",
+        "light-on-primary-container": "#001849",
+        "light-secondary": "#2F447D",
+        "light-on-secondary": "#FFFFFF",
+        "light-secondary-container": "#EEF0FF",
+        "light-on-secondary-container": "#152D65",
+        "light-surface": "#FFFFFF",
+        "light-surface-dim": "#ECF1F7",
+        "light-surface-bright": "#FFFFFF",
+        "light-surface-container-lowest": "#FFFFFF",
+        "light-surface-container-low": "#F1F6FC",
+        "light-surface-container": "#E7F2FF",
+        "light-surface-container-high": "#DEE3E9",
+        "light-on-surface": "#09245C",
+        "light-on-surface-variant": "#444650",
+        "light-outline": "#757681",
+        "light-outline-variant": "#DEE3E9",
+      },
+      borderRadius: {
+        sm: "6px",
+        DEFAULT: "8px",
+        md: "12px",
+        lg: "16px",
+        full: "9999px",
+      },
+      spacing: {
+        "gutter-xs": "4px",
+        "gutter-sm": "8px",
+        "gutter-md": "16px",
+        "gutter-lg": "24px",
+        "gutter-xl": "32px",
+        section: "48px",
+        "page-margin": "24px",
+        "page-margin-sm": "16px",
+      },
+      fontFamily: {
+        display: ['var(--font-poppins)', "sans-serif"],
+        headline: ['var(--font-poppins)', "sans-serif"],
+        title: ['var(--font-poppins)', "sans-serif"],
+        body: ['var(--font-inter)', "sans-serif"],
+        label: ['var(--font-inter)', "sans-serif"],
+      },
+      fontSize: {
+        "display-lg": ["44px", { lineHeight: "52px", letterSpacing: "-0.5px", fontWeight: "700" }],
+        "display-lg-mobile": ["28px", { lineHeight: "36px", letterSpacing: "-0.25px", fontWeight: "700" }],
+        "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.25px", fontWeight: "700" }],
+        "headline-lg-mobile": ["24px", { lineHeight: "32px", letterSpacing: "-0.2px", fontWeight: "700" }],
+        "headline-md": ["24px", { lineHeight: "32px", letterSpacing: "-0.15px", fontWeight: "600" }],
+        "headline-md-mobile": ["20px", { lineHeight: "28px", letterSpacing: "-0.1px", fontWeight: "600" }],
+        "title-lg": ["20px", { lineHeight: "28px", letterSpacing: "0px", fontWeight: "600" }],
+        "title-md": ["16px", { lineHeight: "24px", letterSpacing: "0px", fontWeight: "600" }],
+        "body-lg": ["16px", { lineHeight: "24px", letterSpacing: "0px", fontWeight: "400" }],
+        "body-md": ["14px", { lineHeight: "20px", letterSpacing: "0px", fontWeight: "400" }],
+        "body-sm": ["12px", { lineHeight: "16px", letterSpacing: "0px", fontWeight: "400" }],
+        "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "0.1px", fontWeight: "600" }],
+        "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.2px", fontWeight: "600" }],
+        "label-sm": ["12px", { lineHeight: "14px", letterSpacing: "0.2px", fontWeight: "500" }],
+      },
+      transitionDuration: {
+        "state-change": "150ms",
+        "surface-enter": "200ms",
+      },
+      transitionTimingFunction: {
+        "state-change": "ease-out",
+        "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+      },
+    },
+  },
+  plugins: [],
+};
+
+export default config;
