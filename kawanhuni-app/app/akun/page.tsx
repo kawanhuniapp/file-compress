@@ -126,6 +126,20 @@ export default function AkunPage() {
             </Link>
           </section>
 
+          {/* Partner portal demo entry */}
+          <section className="flex flex-col gap-gutter-sm rounded-lg border border-light-outline-variant bg-light-surface-container-low p-gutter-lg">
+            <h2 className="font-title text-title-lg text-light-primary">Anda Pemilik Properti?</h2>
+            <p className="font-body text-body-md text-light-on-surface-variant">
+              Kelola listing, foto, slot survei, dan paket langganan Anda di dashboard mitra — tanpa komisi transaksi.
+            </p>
+            <Link
+              href="/mitra/dashboard"
+              className="inline-flex w-fit items-center gap-gutter-xs rounded-md border border-light-primary px-gutter-lg py-2.5 font-label text-label-lg text-light-primary hover:bg-light-surface"
+            >
+              Buka Dashboard Mitra (Demo)
+            </Link>
+          </section>
+
           {/* Saved searches */}
           <section className="flex flex-col gap-gutter-md rounded-lg border border-light-outline-variant bg-light-surface p-gutter-lg shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
