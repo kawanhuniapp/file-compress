@@ -66,7 +66,7 @@ export default async function LandingPage() {
                       type="search"
                       aria-label="Cari lokasi, nama area, atau jenis properti"
                       placeholder="Ketik nama kota, area, atau jenis properti..."
-                      className="w-full rounded-md border-0 bg-transparent py-2.5 pl-10 pr-3 font-body text-body-md text-light-surface placeholder:text-light-on-surface-variant"
+                      className="w-full rounded-md border-0 bg-transparent py-2.5 pl-10 pr-3 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant"
                     />
                   </div>
                   <ButtonPrimary type="submit" className="shrink-0">Cari</ButtonPrimary>

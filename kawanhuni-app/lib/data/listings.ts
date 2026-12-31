@@ -136,7 +136,7 @@ function applyFilters(list: PropertySummary[], f: ListingFilters): PropertySumma
   return list.filter((p) => {
     if (f.ids && f.ids.length > 0 && !f.ids.includes(p.id)) return false;
     if (f.province && f.province !== "semua" && p.province !== f.province) return false;
-    if (f.city && p.city.toLowerCase() !== f.city.toLowerCase()) return false;
+    if (f.city && f.city.toLowerCase() !== p.city.toLowerCase()) return false;
     if (f.type && f.type !== "semua" && p.property_type !== f.type) return false;
     if (f.purpose && f.purpose !== "semua" && p.listing_purpose !== f.purpose) return false;
     if (f.kost_type && f.kost_type !== "semua" && p.kost_type !== f.kost_type) return false;
@@ -267,6 +267,18 @@ export async function getListingBySlug(slug: string): Promise<PropertyDetail | n
 export async function getAllSlugs(): Promise<string[]> {
   const list = await getListings();
   return list.map((p) => p.slug);
+}
+
+/**
+ * Full property details owned by one partner (by the logical Supabase
+ * partner UUID). Used by the partner portal until partner sessions land.
+ */
+export async function getPartnerProperties(partnerId: string): Promise<PropertyDetail[]> {
+  const slugs = await getAllSlugs();
+  const details = await Promise.all(slugs.map((slug) => getListingBySlug(slug)));
+  return details
+    .filter((p): p is PropertyDetail => p !== null && p.partner_id === partnerId)
+    .sort((a, b) => b.quality_score - a.quality_score);
 }
 
 export { getPartner };
